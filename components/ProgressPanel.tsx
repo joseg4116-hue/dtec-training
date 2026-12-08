@@ -53,29 +53,16 @@ export default function ProgressPanel({ passed }: { passed: Set<string> }) {
                 {cat.label.split(" ")[0]}
               </span>
               <span className="text-[10px] tabular-nums" style={{ color: cat.earned ? C.yellow : C.subtle }}>
-                {cat.earned ? "Certificate" : `${cat.done}/${cat.total}`}
+                {cat.earned ? "Done · Listo" : `${cat.done}/${cat.total}`}
               </span>
             </>
           );
           const cls = `pop-in-enter flex flex-col items-center rounded-xl py-3 px-1 ${cat.earned ? "badge-earned" : ""}`;
           const style = { background: C.box, animationDelay: `${400 + i * 90}ms` };
-          return cat.earned ? (
-            <Link key={cat.key} href={`/certificate?section=${cat.key}`} className={`${cls} transition-transform duration-150 active:scale-95`} style={style}>
-              {inner}
-            </Link>
-          ) : (
-            <div key={cat.key} className={cls} style={style} title={`${cat.done} of ${cat.total} passed`}>{inner}</div>
-          );
+          return <div key={cat.key} className={cls} style={style} title={`${cat.done} of ${cat.total} passed`}>{inner}</div>;
         })}
       </div>
 
-      {s.allDone && (
-        <Link href="/certificate?section=all"
-          className="badge-earned mx-4 mb-4 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition-transform duration-150 active:scale-[0.98]"
-          style={{ background: C.yellow, color: C.charcoal }}>
-          <Award size={17} /> Full Program Certificate
-        </Link>
-      )}
     </div>
   );
 }
