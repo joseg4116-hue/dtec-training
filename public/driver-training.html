@@ -52,7 +52,7 @@
   .progress-row{ display:flex; justify-content:space-between; width:100%; font-family:Georgia,'Times New Roman',serif; font-size:12.5px; color:var(--muted); }
   .progress-track{ height:3px; width:100%; background:var(--steel); border-radius:2px; overflow:hidden; }
   .progress-fill{ height:100%; background:var(--line-yellow); transition:width .25s ease; }
-  .card-wrap{ perspective:1400px; width:100%; max-width:280px; aspect-ratio:1/1.05; cursor:pointer; }
+  .card-wrap{ perspective:1400px; width:100%; max-width:clamp(140px, calc((100vh - 460px) / 1.05), 280px); max-width:clamp(140px, calc((100dvh - 460px) / 1.05), 280px); aspect-ratio:1/1.05; cursor:pointer; }
   .card{ position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.9,.25,1); }
   .card.flipped{ transform:rotateY(180deg); }
   .face{ position:absolute; inset:0; backface-visibility:hidden; border-radius:14px; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 30px -14px rgba(0,0,0,.6); }
@@ -81,7 +81,7 @@
   .email-status{ font-size:12px; color:var(--muted); text-align:center; }
   .email-status a{ color:var(--line-yellow); cursor:pointer; text-decoration:underline; }
   .test-q-num{ font-family:Georgia,'Times New Roman',serif; color:var(--muted); font-size:13px; letter-spacing:.05em; }
-  .test-img-wrap{ width:100%; max-width:240px; aspect-ratio:1/1; background:#eceae3; border-radius:14px; display:flex; align-items:center; justify-content:center; padding:12%; }
+  .test-img-wrap{ width:100%; max-width:clamp(120px, calc(100vh - 470px), 240px); max-width:clamp(120px, calc(100dvh - 470px), 240px); aspect-ratio:1/1; background:#eceae3; border-radius:14px; display:flex; align-items:center; justify-content:center; padding:12%; }
   .test-img-wrap img{ width:100%; height:100%; object-fit:contain; }
   .options{ width:100%; display:flex; flex-direction:column; gap:10px; }
   .opt{
@@ -399,6 +399,26 @@ document.querySelectorAll('nav.tabbar button').forEach(btn=>{
   document.getElementById('studyNext').addEventListener('click', next);
   document.getElementById('studyPrev').addEventListener('click', prev);
   document.getElementById('studyShuffle').addEventListener('click', shuffle);
+
+  // Keyboard: arrows to move, space/enter to flip (study tab only)
+  document.addEventListener('keydown', e=>{
+    if(!document.getElementById('studyScreen').classList.contains('active')) return;
+    if(e.target.closest('input,textarea')) return;
+    if(e.key==='ArrowRight'){ e.preventDefault(); next(); }
+    else if(e.key==='ArrowLeft'){ e.preventDefault(); prev(); }
+    else if(e.key===' '||e.key==='Enter'){ if(e.target.closest('button')) return; e.preventDefault(); flip(); }
+  });
+  // Swipe left/right on the card
+  let tx=null, ty=null, swiped=false;
+  const wrap=document.getElementById('studyCardWrap');
+  wrap.addEventListener('touchstart', e=>{ tx=e.touches[0].clientX; ty=e.touches[0].clientY; swiped=false; }, {passive:true});
+  wrap.addEventListener('touchend', e=>{
+    if(tx===null) return;
+    const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ swiped=true; dx<0 ? next() : prev(); }
+    tx=null;
+  });
+  wrap.addEventListener('click', e=>{ if(swiped){ e.stopImmediatePropagation(); swiped=false; } }, true);
   document.getElementById('markKnow').addEventListener('click', ()=>{ const c=current(); progress[c.idx]=progress[c.idx]==='know'?undefined:'know'; render(); });
   document.getElementById('markReview').addEventListener('click', ()=>{ const c=current(); progress[c.idx]=progress[c.idx]==='review'?undefined:'review'; render(); });
 

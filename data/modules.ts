@@ -1119,6 +1119,11 @@ export const modules: Module[] = [
       },
       {
         type: "slide-image",
+        image: "/images/bmp-slides/en-09b.png",
+        alt: "Step 8 — Find the BMP Detail: details are on the last pages of the BMP plans (example: CDOT M-208-1 silt fence)",
+      },
+      {
+        type: "slide-image",
         image: "/images/bmp-slides/en-10.png",
         alt: "Putting It Together, Example 1 — Perimeter Controls",
       },
@@ -1193,6 +1198,11 @@ export const modules: Module[] = [
         type: "slide-image",
         image: "/images/bmp-slides/es-09.png",
         alt: "Paso 7 — Lee la Escala",
+      },
+      {
+        type: "slide-image",
+        image: "/images/bmp-slides/es-09b.png",
+        alt: "Paso 8 — Encuentra el Detalle del BMP: los detalles estan en las ultimas paginas (ejemplo: CDOT M-208-1 silt fence)",
       },
       {
         type: "slide-image",
