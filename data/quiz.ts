@@ -1750,6 +1750,198 @@ export const quizBanks: QuizBank[] = [
       },
     ],
   },
+  // ── MODULE 05 — ECB — EN ───────────────────────────────
+  {
+    moduleId: "05-en",
+    passingScore: 0.8,
+    questionsPerSession: 6,
+    questions: [
+      {
+        id: "ecb-en-01",
+        question: "Is an ECB erosion control or sediment control?",
+        options: [
+          "Sediment control — it catches soil after it moves",
+          "Erosion control — it keeps soil from moving in the first place",
+          "Both, depending on the slope",
+          "Neither, it's only for looks",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-en-02",
+        question: "What should the ground look like before the blanket goes down?",
+        options: [
+          "Lumpy is fine, the blanket covers it",
+          "Smooth, no lumps, no bigger rock",
+          "Rock left in place to hold the blanket down",
+          "Wet and muddy",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-en-03",
+        question: "Where does the seed go?",
+        options: [
+          "On top of the blanket",
+          "Under the blanket",
+          "Only at the trench",
+          "Seed is spread after the grass grows",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-en-04",
+        question: "Besides the seed mix, what else should you double-check on the spec?",
+        options: [
+          "Amendments like fertilizer and humate",
+          "The color of the blanket",
+          "Which truck to use",
+          "Nothing, seed is all that matters",
+        ],
+        correctIndex: 0,
+      },
+      {
+        id: "ecb-en-05",
+        question: "How do the rolls overlap on a slope?",
+        options: [
+          "Downhill blanket on top",
+          "Uphill blanket on top, like shingles on a roof",
+          "Butt the edges together with no overlap",
+          "It doesn't matter",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-en-06",
+        question: "What is the minimum anchor trench depth DTEC uses?",
+        options: [
+          "1\"",
+          "3\", deeper if the spec says so",
+          "12\"",
+          "No trench is needed",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-en-07",
+        question: "Which stakes does DTEC use unless the spec says otherwise?",
+        options: [
+          "Round-top metal stakes",
+          "Wood 2x4 wedge stakes",
+          "Plastic stakes",
+          "Rocks on top of the blanket",
+        ],
+        correctIndex: 0,
+      },
+      {
+        id: "ecb-en-08",
+        question: "What do you do with the seed tags?",
+        options: [
+          "Throw them away with the bag",
+          "Give them to your supervisor or keep them in the bag",
+          "Leave them on the blanket",
+          "Mail them to the county",
+        ],
+        correctIndex: 1,
+      },
+    ],
+  },
+  // ── MODULE 05 — ECB — ES ───────────────────────────────
+  {
+    moduleId: "05-es",
+    passingScore: 0.8,
+    questionsPerSession: 6,
+    questions: [
+      {
+        id: "ecb-es-01",
+        question: "El ECB es control de erosion o control de sedimento?",
+        options: [
+          "Control de sedimento — atrapa la tierra despues de que se mueve",
+          "Control de erosion — evita que la tierra se mueva desde el principio",
+          "Los dos, depende del talud",
+          "Ninguno, es solo para que se vea bien",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-es-02",
+        question: "Como debe verse el terreno antes de poner la manta?",
+        options: [
+          "Con bolas esta bien, la manta lo tapa",
+          "Parejo, sin bolas, sin piedras grandes",
+          "Con piedras para detener la manta",
+          "Mojado y con lodo",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-es-03",
+        question: "Donde va la semilla?",
+        options: [
+          "Encima de la manta",
+          "Debajo de la manta",
+          "Solo en la zanja",
+          "La semilla se riega cuando ya crecio el pasto",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-es-04",
+        question: "Ademas de la mezcla de semilla, que mas debes revisar en la spec?",
+        options: [
+          "Enmiendas como fertilizante y humato",
+          "El color de la manta",
+          "Que troca usar",
+          "Nada, solo importa la semilla",
+        ],
+        correctIndex: 0,
+      },
+      {
+        id: "ecb-es-05",
+        question: "Como se traslapan los rollos en un talud?",
+        options: [
+          "La manta de abajo va encima",
+          "La manta de arriba va encima, como tejas en un techo",
+          "Se juntan las orillas sin traslape",
+          "No importa",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-es-06",
+        question: "Cual es la profundidad minima de la zanja de anclaje que usa DTEC?",
+        options: [
+          "1\"",
+          "3\", mas profunda si la spec lo dice",
+          "12\"",
+          "No se necesita zanja",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "ecb-es-07",
+        question: "Que estacas usa DTEC a menos que la spec diga otra cosa?",
+        options: [
+          "Estacas de metal de cabeza redonda",
+          "Estacas de madera 2x4",
+          "Estacas de plastico",
+          "Piedras encima de la manta",
+        ],
+        correctIndex: 0,
+      },
+      {
+        id: "ecb-es-08",
+        question: "Que haces con las etiquetas de semilla?",
+        options: [
+          "Tirarlas con el costal",
+          "Darselas a tu supervisor o guardarlas en la bolsa",
+          "Dejarlas encima de la manta",
+          "Mandarlas al condado",
+        ],
+        correctIndex: 1,
+      },
+    ],
+  },
 ];
 
 export function getQuizBank(moduleId: string): QuizBank | undefined {

@@ -767,6 +767,54 @@ export const modules: Module[] = [
     ],
   },
 
+  // ── MODULE 05 — EN ──────────────────────────────────────────────────────
+  {
+    id: "05-en",
+    moduleNum: 5,
+    lang: "en",
+    category: "stormwater",
+    title: "Erosion Control Blanket (ECB)",
+    subtitle: "BN straw blanket, the DTEC way",
+    slides: [
+      { type: "slide-image", image: "/images/ecb-slides/en-01.png", alt: "Erosion Control Blanket Installation — title slide" },
+      { type: "slide-image", image: "/images/ecb-slides/en-02.png", alt: "Erosion or Sediment Control?" },
+      { type: "slide-image", image: "/images/ecb-slides/en-03.png", alt: "Before You Start: Read the Spec" },
+      { type: "slide-image", image: "/images/ecb-slides/en-04.png", alt: "Step 1: Prep the Ground" },
+      { type: "slide-image", image: "/images/ecb-slides/en-05.png", alt: "Step 2: Seed According to Spec" },
+      { type: "slide-image", image: "/images/ecb-slides/en-06.png", alt: "Step 3: Read the Water, Then Overlap" },
+      { type: "slide-image", image: "/images/ecb-slides/en-07.png", alt: "Step 4: Dig the Anchor Trench" },
+      { type: "slide-image", image: "/images/ecb-slides/en-08.png", alt: "Steps 5 & 6: Fold the Ends, Pin the Pattern" },
+      { type: "slide-image", image: "/images/ecb-slides/en-09.png", alt: "Step 7: Backfill and Clean Up" },
+      { type: "slide-image", image: "/images/ecb-slides/en-10.png", alt: "Step 8: Save the Seed Tags" },
+      { type: "slide-image", image: "/images/ecb-slides/en-11.png", alt: "What a Wrong Install Looks Like" },
+      { type: "slide-image", image: "/images/ecb-slides/en-12.png", alt: "The Final Walk" },
+    ],
+  },
+
+  // ── MODULE 05 — ES ──────────────────────────────────────────────────────
+  {
+    id: "05-es",
+    moduleNum: 5,
+    lang: "es",
+    category: "stormwater",
+    title: "Manta de Control de Erosion (ECB)",
+    subtitle: "Manta de paja BN, a la manera DTEC",
+    slides: [
+      { type: "slide-image", image: "/images/ecb-slides/es-01.png", alt: "Instalacion de Manta de Control de Erosion — portada" },
+      { type: "slide-image", image: "/images/ecb-slides/es-02.png", alt: "Control de Erosion o de Sedimento?" },
+      { type: "slide-image", image: "/images/ecb-slides/es-03.png", alt: "Antes de Empezar: Lee la Spec" },
+      { type: "slide-image", image: "/images/ecb-slides/es-04.png", alt: "Paso 1: Prepara el Terreno" },
+      { type: "slide-image", image: "/images/ecb-slides/es-05.png", alt: "Paso 2: Siembra Segun la Spec" },
+      { type: "slide-image", image: "/images/ecb-slides/es-06.png", alt: "Paso 3: Lee el Agua y Luego Traslapa" },
+      { type: "slide-image", image: "/images/ecb-slides/es-07.png", alt: "Paso 4: Haz la Zanja de Anclaje" },
+      { type: "slide-image", image: "/images/ecb-slides/es-08.png", alt: "Pasos 5 y 6: Dobla las Puntas, Estaca el Patron" },
+      { type: "slide-image", image: "/images/ecb-slides/es-09.png", alt: "Paso 7: Rellena y Limpia" },
+      { type: "slide-image", image: "/images/ecb-slides/es-10.png", alt: "Paso 8: Guarda las Etiquetas de Semilla" },
+      { type: "slide-image", image: "/images/ecb-slides/es-11.png", alt: "Asi se Ve una Mala Instalacion" },
+      { type: "slide-image", image: "/images/ecb-slides/es-12.png", alt: "La Caminata Final" },
+    ],
+  },
+
   // ── MODULE 01 — EN ──────────────────────────────────────────────────────
   {
     id: "01-en",
