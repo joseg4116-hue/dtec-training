@@ -19,7 +19,7 @@ const C = {
 };
 
 const CATEGORIES: { key: Category; label: string; visible: number[]; comingSoon: number[] }[] = [
-  { key: "welcome", label: "Welcome", visible: [0], comingSoon: [] },
+  { key: "welcome", label: "Welcome", visible: [0, 1], comingSoon: [] },
   { key: "stormwater", label: "Stormwater Training", visible: [0, 1, 2, 3, 4, 5], comingSoon: [] },
   { key: "field-ops", label: "Field Operations", visible: [0], comingSoon: [] },
   { key: "advanced", label: "Advanced & Specialty", visible: [0], comingSoon: [] },

@@ -133,6 +133,180 @@ export const quizBanks: QuizBank[] = [
     ],
   },
 
+  // ── THE DTEC WAY — EN ─────────────────────────────────────────────────────
+  {
+    moduleId: "dtec-way-en",
+    passingScore: 0.8,
+    questionsPerSession: 6,
+    questions: [
+      {
+        id: "dw-01",
+        question: "Why do we put 4–5 staples on a diagonal when attaching silt fence fabric to stakes?",
+        options: [
+          "Because the client asked for it on every job",
+          "If the top of the fabric stays attached, all of the fabric stays attached — it looks good, performs well, and saves maintenance trips",
+          "To use up extra staples",
+          "It is only required in Denver",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "dw-02",
+        question: "True or False: The DTEC Way says you should always pound stakes by hand to prove you're tough.",
+        options: ["True", "False"],
+        correctIndex: 1,
+      },
+      {
+        id: "dw-03",
+        question: "Your Team Lead has to make the final call on an install. What does the DTEC Way expect first?",
+        options: [
+          "Decide fast and don't ask anyone",
+          "Listen to the installers' ideas and consider them before deciding",
+          "Let the newest installer decide",
+          "Call the client for every decision",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "dw-04",
+        question: "DTEC damages property on a project. What is the DTEC Way?",
+        options: [
+          "Say nothing unless the client notices",
+          "Blame another trade",
+          "Admit the mistake and make it right, even if it's costly",
+          "Fix it only if it's cheap",
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: "dw-05",
+        question: "You see something at work that could be better. What should you do?",
+        options: [
+          "Complain to your crew about it",
+          "Propose a solution — and if the first idea doesn't work, try again",
+          "Ignore it, it's not your job",
+          "Blame whoever caused it",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "dw-06",
+        question: "True or False: One difficult DTEC employee can make a client forget all the good work the rest of the team has done.",
+        options: ["True", "False"],
+        correctIndex: 0,
+      },
+      {
+        id: "dw-07",
+        question: "What is an IDP?",
+        options: [
+          "An Individual Development Plan you make with your supervisor to grow job skills and personal skills",
+          "An Inspection Daily Photo log",
+          "An Install Detail Packet from the engineer",
+          "An Incident Discipline Policy",
+        ],
+        correctIndex: 0,
+      },
+      {
+        id: "dw-08",
+        question: "You need time off for a family matter. What does the DTEC Way ask of you?",
+        options: [
+          "Just don't show up",
+          "Be clear with your supervisor and team about how and when you need time off",
+          "Wait until the season is over",
+          "Family needs never come before work",
+        ],
+        correctIndex: 1,
+      },
+    ],
+  },
+
+  // ── THE DTEC WAY — ES ─────────────────────────────────────────────────────
+  {
+    moduleId: "dtec-way-es",
+    passingScore: 0.8,
+    questionsPerSession: 6,
+    questions: [
+      {
+        id: "dw-es-01",
+        question: "¿Por qué ponemos de 4 a 5 grapas en diagonal al fijar la tela de silt fence a las estacas?",
+        options: [
+          "Porque el cliente lo pide en todos los trabajos",
+          "Si la parte de arriba de la tela se queda fija, toda la tela se queda fija — se ve bien, funciona bien y ahorra viajes de mantenimiento",
+          "Para gastar las grapas que sobran",
+          "Solo se requiere en Denver",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "dw-es-02",
+        question: "Cierto o Falso: La Manera DTEC dice que siempre debes clavar estacas a mano para demostrar que eres fuerte.",
+        options: ["Cierto", "Falso"],
+        correctIndex: 1,
+      },
+      {
+        id: "dw-es-03",
+        question: "Tu Líder de Equipo tiene que tomar la decisión final en una instalación. ¿Qué espera primero la Manera DTEC?",
+        options: [
+          "Decidir rápido sin preguntar a nadie",
+          "Escuchar las ideas de los instaladores y considerarlas antes de decidir",
+          "Dejar que decida el instalador más nuevo",
+          "Llamar al cliente para cada decisión",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "dw-es-04",
+        question: "DTEC daña una propiedad en un proyecto. ¿Cuál es la Manera DTEC?",
+        options: [
+          "No decir nada a menos que el cliente se dé cuenta",
+          "Culpar a otro contratista",
+          "Admitir el error y corregirlo, aunque cueste caro",
+          "Arreglarlo solo si sale barato",
+        ],
+        correctIndex: 2,
+      },
+      {
+        id: "dw-es-05",
+        question: "Ves algo en el trabajo que podría estar mejor. ¿Qué debes hacer?",
+        options: [
+          "Quejarte con tu cuadrilla",
+          "Proponer una solución — y si la primera idea no funciona, intentar otra vez",
+          "Ignorarlo, no es tu trabajo",
+          "Culpar a quien lo causó",
+        ],
+        correctIndex: 1,
+      },
+      {
+        id: "dw-es-06",
+        question: "Cierto o Falso: Un solo empleado difícil de DTEC puede hacer que un cliente olvide todo el buen trabajo del resto del equipo.",
+        options: ["Cierto", "Falso"],
+        correctIndex: 0,
+      },
+      {
+        id: "dw-es-07",
+        question: "¿Qué es un IDP?",
+        options: [
+          "Un Plan de Desarrollo Individual que haces con tu supervisor para crecer en habilidades del trabajo y personales",
+          "Un registro diario de fotos de inspección",
+          "Un paquete de detalles de instalación del ingeniero",
+          "Una política de disciplina por incidentes",
+        ],
+        correctIndex: 0,
+      },
+      {
+        id: "dw-es-08",
+        question: "Necesitas tiempo libre por un asunto familiar. ¿Qué te pide la Manera DTEC?",
+        options: [
+          "Simplemente no llegar",
+          "Ser claro con tu supervisor y tu equipo sobre cómo y cuándo necesitas tiempo libre",
+          "Esperar a que termine la temporada",
+          "La familia nunca va primero que el trabajo",
+        ],
+        correctIndex: 1,
+      },
+    ],
+  },
+
   // ── MODULE 00 — EN ────────────────────────────────────────────────────────
   {
     moduleId: "00-en",
