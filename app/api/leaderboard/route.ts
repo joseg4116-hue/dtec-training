@@ -6,6 +6,10 @@ import { TRAINING_ITEMS } from "@/lib/progress";
 const ITEM_OF = new Map<string, number>();
 TRAINING_ITEMS.forEach((item, i) => item.ids.forEach((id) => ITEM_OF.set(id, i)));
 
+// Leaderboard counts results from this date on (older test/demo results are left
+// out here but stay in the database and the admin dashboard).
+const LEADERBOARD_START = "2026-12-07T07:00:00.000Z"; // Dec 7, 2026, midnight Denver
+
 function displayName(email: string) {
   const local = email.split("@")[0] ?? "";
   const parts = local.replace(/\d+/g, " ").split(/[._\-+\s]+/).filter(Boolean);
@@ -17,12 +21,13 @@ export async function GET(req: NextRequest) {
   const period = req.nextUrl.searchParams.get("period") === "all" ? "all" : "month";
   const me = (req.nextUrl.searchParams.get("email") ?? "").trim().toLowerCase();
 
-  let query = getSupabaseAdmin().from("quiz_results").select("name, module_id, score, total, passed, taken_at");
+  let since = LEADERBOARD_START;
   if (period === "month") {
     const now = new Date();
-    const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1, 7)); // ~midnight Denver
-    query = query.gte("taken_at", start.toISOString());
+    const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1, 7)).toISOString(); // ~midnight Denver
+    if (monthStart > since) since = monthStart;
   }
+  const query = getSupabaseAdmin().from("quiz_results").select("name, module_id, score, total, passed, taken_at").gte("taken_at", since);
   const { data, error } = await query;
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
