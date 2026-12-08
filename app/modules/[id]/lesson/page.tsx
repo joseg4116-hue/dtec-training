@@ -54,6 +54,18 @@ export default function LessonPage() {
     setCurrent(next);
   }, [stop]);
 
+  // Arrow keys (laptops)
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.closest?.("input,textarea,select")) return;
+      if (e.key === "ArrowRight" && current < total - 1) { e.preventDefault(); goTo(current + 1, "forward"); }
+      else if (e.key === "ArrowLeft" && current > 0) { e.preventDefault(); goTo(current - 1, "back"); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [current, total, goTo]);
+
   // Auto-play: speak the slide, then advance on end
   useEffect(() => {
     if (!autoPlay || !module) return;
@@ -77,6 +89,18 @@ export default function LessonPage() {
 
   const prev = () => current > 0         && goTo(current - 1, "back");
   const next = () => current < total - 1 && goTo(current + 1, "forward");
+
+  // Swipe left/right on the slide (phones)
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const s0 = touchStart.current; touchStart.current = null;
+    if (!s0) return;
+    const dx = e.changedTouches[0].clientX - s0.x;
+    const dy = e.changedTouches[0].clientY - s0.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) next(); else prev(); }
+  };
 
   function toggleSpeech() {
     if (isPlaying) {
@@ -120,7 +144,7 @@ export default function LessonPage() {
       </div>
 
       {/* Slide — key forces remount → CSS animation fires */}
-      <div className="flex-1 flex items-center justify-center p-4">
+      <div className="flex-1 flex items-center justify-center p-4" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ touchAction: "pan-y" }}>
         <div
           key={current}
           className={`relative w-full max-w-4xl rounded-2xl overflow-hidden shadow-2xl ${direction === "forward" ? "slide-enter-forward" : "slide-enter-back"}`}

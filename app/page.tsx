@@ -1,6 +1,7 @@
 "use client";
 import { modules } from "@/data/modules";
-import { Category } from "@/types/module";
+import { CATEGORIES } from "@/lib/progress";
+import ProgressPanel from "@/components/ProgressPanel";
 import Link from "next/link";
 import Image from "next/image";
 import { BookOpen, Globe, ClipboardList, CheckCircle, ChevronDown, FileText, Signpost } from "lucide-react";
@@ -18,12 +19,6 @@ const C = {
   textSubtle: "#B8B0A8",
 };
 
-const CATEGORIES: { key: Category; label: string; visible: number[]; comingSoon: number[] }[] = [
-  { key: "welcome", label: "Welcome", visible: [0, 1], comingSoon: [] },
-  { key: "stormwater", label: "Stormwater Training", visible: [0, 1, 2, 3, 4, 5], comingSoon: [] },
-  { key: "field-ops", label: "Field Operations", visible: [0], comingSoon: [] },
-  { key: "advanced", label: "Advanced & Specialty", visible: [0], comingSoon: [] },
-];
 
 export default function Home() {
   const [email, setEmail]       = useState("");
@@ -148,6 +143,9 @@ export default function Home() {
       </div>
 
       <div className="max-w-2xl mx-auto px-6 py-8 space-y-4">
+        {email && !editing && (
+          <ProgressPanel passed={new Set(Object.keys(passed).filter((k) => passed[k]))} />
+        )}
         {CATEGORIES.map((cat, ci) => {
           const isOpen = !!expanded[cat.key];
           const isEmpty = cat.visible.length === 0 && cat.comingSoon.length === 0 && cat.key !== "advanced";

@@ -5,7 +5,10 @@ import { getQuizBank, QuizQuestion } from "@/data/quiz";
 import { modules } from "@/data/modules";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle, XCircle, Home, RotateCcw, BookOpen, Mail } from "lucide-react";
+import { CheckCircle, XCircle, Home, RotateCcw, BookOpen, Mail, Volume2, VolumeX, Trophy } from "lucide-react";
+import { feedback, useMuted } from "@/lib/feedback";
+import Confetti from "@/components/Confetti";
+import ProgressRing from "@/components/ProgressRing";
 import { useCountUp } from "@/hooks/useCountUp";
 
 const EMAIL_KEY = "dtec_email";
@@ -71,6 +74,7 @@ export default function QuizPage() {
   const [current, setCurrent]     = useState(0);
   const [selected, setSelected]   = useState<number | null>(null);
   const [answers, setAnswers]     = useState<boolean[]>([]);
+  const [muted, toggleMute]       = useMuted();
   const emailInputRef = useRef<HTMLInputElement>(null);
   const startedAtRef  = useRef<number>(0);
   const missedRef     = useRef<string[]>([]);
@@ -139,6 +143,8 @@ export default function QuizPage() {
   const handleSelect = (i: number) => {
     if (selected !== null) return;
     setSelected(i);
+    if (i === session[current].correctShuffledIndex) feedback.correct();
+    else feedback.wrong();
   };
 
   const handleNext = () => {
@@ -167,12 +173,21 @@ export default function QuizPage() {
           missed_questions: missedRef.current,
         }),
       }).catch(() => {});
+      if (finalPassed) setTimeout(() => feedback.pass(), 250);
       setPhase("result");
     } else {
       setCurrent((c) => c + 1);
       setSelected(null);
     }
   };
+
+  const muteBtn = (
+    <button onClick={toggleMute} aria-label={muted ? "Unmute" : "Mute"}
+      className="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-150 active:scale-90"
+      style={{ color: C.textSubtle, background: "rgba(255,255,255,0.06)" }}>
+      {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+    </button>
+  );
 
   // ── Loading ───────────────────────────────────────────────────────────────
   if (phase === "loading") {
@@ -195,7 +210,7 @@ export default function QuizPage() {
           <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
             <Image src="/images/dtec_30_years.png" alt="DTEC" width={80} height={32} className="object-contain" style={{ filter: "invert(1) opacity(0.85)" }} />
           </a>
-          <div className="w-16" />
+          <div className="w-16 flex justify-end">{muteBtn}</div>
         </header>
 
         <div className="flex-1 flex flex-col items-center justify-center px-6">
@@ -238,6 +253,7 @@ export default function QuizPage() {
   if (phase === "result") {
     return (
       <div className="min-h-screen flex flex-col" style={{ background: C.darkOverlay }}>
+        <Confetti fire={passed} />
         <header className="flex items-center justify-between px-5 py-3" style={{ background: C.charcoal }}>
           <Link href="/" className="flex items-center gap-1 text-sm" style={{ color: C.textSubtle }}>
             <Home size={15} /> {t.home}
@@ -245,22 +261,22 @@ export default function QuizPage() {
           <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
             <Image src="/images/dtec_30_years.png" alt="DTEC" width={80} height={32} className="object-contain" style={{ filter: "invert(1) opacity(0.85)" }} />
           </a>
-          <div className="w-16" />
+          <div className="w-16 flex justify-end">{muteBtn}</div>
         </header>
 
         <div className="flex-1 flex flex-col items-center justify-center px-6 gap-6">
           <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-xl" style={{ background: C.darkBox }}>
             <div className="px-8 py-6 text-center"
               style={{ background: passed ? "#1a3a1a" : "#3a1a1a", borderBottom: `3px solid ${C.yellow}` }}>
-              {passed
-                ? <CheckCircle className="pop-in-enter mx-auto mb-3" size={48} style={{ color: C.yellow }} />
-                : <XCircle className="pop-in-enter mx-auto mb-3" size={48} color="#e05050" />}
-              <h2 className="text-2xl font-bold" style={{ color: C.textLight, fontFamily: F.heading }}>
+              <h2 className="pop-in-enter text-2xl font-bold mb-4 flex items-center justify-center gap-2" style={{ color: C.textLight, fontFamily: F.heading }}>
+                {passed ? <Trophy size={24} style={{ color: C.yellow }} /> : <XCircle size={24} color="#e05050" />}
                 {passed ? t.passed : t.failed}
               </h2>
-              <p className="text-4xl font-bold mt-2 tabular-nums" style={{ color: C.yellow, fontFamily: F.heading }}>
-                <ScoreCountUp score={score} /> / {total}
-              </p>
+              <ProgressRing value={score / total} size={132} stroke={11} color={passed ? C.yellow : "#e05050"} delay={200}>
+                <span className="text-3xl font-bold tabular-nums" style={{ color: C.textLight, fontFamily: F.heading }}>
+                  <ScoreCountUp score={score} /><span className="text-lg" style={{ color: C.textSubtle }}>/{total}</span>
+                </span>
+              </ProgressRing>
               <p className="text-sm mt-1" style={{ color: C.textSubtle, fontFamily: F.body }}>
                 {t.score}: {Math.round((score / total) * 100)}% — {t.passingIs}
               </p>
@@ -315,9 +331,12 @@ export default function QuizPage() {
         <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
           <Image src="/images/dtec_30_years.png" alt="DTEC" width={80} height={32} className="object-contain" style={{ filter: "invert(1) opacity(0.85)" }} />
         </a>
-        <span className="text-xs" style={{ color: C.textSubtle, fontFamily: F.body }}>
-          {t.question} {current + 1} {t.of} {total}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs" style={{ color: C.textSubtle, fontFamily: F.body }}>
+            {t.question} {current + 1} {t.of} {total}
+          </span>
+          {muteBtn}
+        </div>
       </header>
 
       <div className="h-1" style={{ background: C.darkBox }}>
@@ -347,14 +366,17 @@ export default function QuizPage() {
               else if (revealed && isSelected && !isCorrect)  { bg = "#3a1a1a"; border = "#e05050"; textColor = C.textLight; }
               else if (isSelected)                             { border = C.yellow; textColor = C.textLight; }
 
+              const anim = revealed && isCorrect ? "answer-pop" : revealed && isSelected ? "answer-shake" : "";
               return (
                 <button key={i} onClick={() => handleSelect(i)} disabled={revealed}
-                  className="w-full text-left px-5 py-3.5 rounded-xl border-2 transition-all duration-150 text-sm active:scale-[0.98] disabled:active:scale-100"
+                  className={`w-full text-left px-5 py-3.5 rounded-xl border-2 transition-all duration-150 text-sm active:scale-[0.98] disabled:active:scale-100 flex items-center ${anim}`}
                   style={{ background: bg, borderColor: border, color: textColor, fontFamily: F.body }}>
                   <span className="font-bold mr-3" style={{ color: C.yellow }}>
                     {String.fromCharCode(65 + i)}.
                   </span>
-                  {opt}
+                  <span className="flex-1">{opt}</span>
+                  {revealed && isCorrect && <CheckCircle size={18} className="pop-in-enter shrink-0 ml-2" style={{ color: C.yellow }} />}
+                  {revealed && isSelected && !isCorrect && <XCircle size={18} className="pop-in-enter shrink-0 ml-2" color="#e05050" />}
                 </button>
               );
             })}
