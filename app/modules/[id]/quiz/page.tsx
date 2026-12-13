@@ -208,7 +208,7 @@ export default function QuizPage() {
             <Home size={15} /> {t.home}
           </Link>
           <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
-            <Image src="/images/dtec_30_years.png" alt="DTEC" width={80} height={32} className="object-contain" style={{ filter: "invert(1) opacity(0.85)" }} />
+            <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
           </a>
           <div className="w-16 flex justify-end">{muteBtn}</div>
         </header>
@@ -259,7 +259,7 @@ export default function QuizPage() {
             <Home size={15} /> {t.home}
           </Link>
           <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
-            <Image src="/images/dtec_30_years.png" alt="DTEC" width={80} height={32} className="object-contain" style={{ filter: "invert(1) opacity(0.85)" }} />
+            <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
           </a>
           <div className="w-16 flex justify-end">{muteBtn}</div>
         </header>
@@ -329,7 +329,7 @@ export default function QuizPage() {
           <Home size={15} /> {t.home}
         </Link>
         <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
-          <Image src="/images/dtec_30_years.png" alt="DTEC" width={80} height={32} className="object-contain" style={{ filter: "invert(1) opacity(0.85)" }} />
+          <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
         </a>
         <div className="flex items-center gap-2">
           <span className="text-xs" style={{ color: C.textSubtle, fontFamily: F.body }}>

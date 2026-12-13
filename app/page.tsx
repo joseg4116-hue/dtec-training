@@ -86,12 +86,10 @@ export default function Home() {
           <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer"
             style={{ mixBlendMode: "screen" }}>
             <Image
-              src="/images/dtec_30_years.png"
-              alt="DTEC logo"
-              width={110}
-              height={46}
-              className="object-contain"
-              style={{ filter: "invert(1) opacity(0.85)" }}
+              src="/images/dtec30-compact-on-dark.svg"
+              alt="DTEC 30 Years"
+              width={137}
+              height={34}
             />
           </a>
         </div>

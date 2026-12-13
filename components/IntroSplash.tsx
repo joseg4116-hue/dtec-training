@@ -25,15 +25,13 @@ export default function IntroSplash() {
       aria-hidden="true"
       className={`intro-splash ${phase === "fading" ? "intro-splash-fade" : ""}`}
     >
-      <span className="intro-glow" />
       <Image
-        src="/images/dtec_30_years.png"
+        src="/images/dtec30-full-on-dark-animated.svg"
         alt=""
-        width={220}
-        height={92}
+        width={340}
+        height={107}
         priority
         className="intro-splash-logo"
-        style={{ filter: "invert(1) opacity(0.85)", mixBlendMode: "screen" }}
       />
     </div>
   );
