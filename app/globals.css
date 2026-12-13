@@ -115,3 +115,15 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Minimal look: home and progress screens */
+.crew-ui {
+  min-height: 100vh;
+  background: #fff;
+  color: #2d2926;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+.crew-ui :focus-visible { outline: 2px solid #2d2926; outline-offset: 2px; }

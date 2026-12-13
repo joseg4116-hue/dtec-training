@@ -24,27 +24,3 @@ export const TRAINING_ITEMS: TrainingItem[] = CATEGORIES.flatMap((cat) => {
 export function isItemPassed(item: TrainingItem, passed: Set<string>) {
   return item.ids.some((id) => passed.has(id));
 }
-
-/** First training not passed yet, in home-page order, with a link per language. */
-export function nextItem(passed: Set<string>) {
-  const item = TRAINING_ITEMS.find((i) => !isItemPassed(i, passed));
-  if (!item) return null;
-  const links = item.ids.map((id) => {
-    const lang = modules.find((m) => m.id === id)?.lang;
-    return lang
-      ? { href: `/modules/${id}/lesson`, label: lang === "es" ? "Español" : "English" }
-      : { href: "/driver-training.html", label: "Open · Abrir" };
-  });
-  return { title: item.title, links };
-}
-
-export function summarize(passed: Set<string>) {
-  const byCat = CATEGORIES.map((cat) => {
-    const items = TRAINING_ITEMS.filter((i) => i.category === cat.key);
-    const done = items.filter((i) => isItemPassed(i, passed)).length;
-    return { ...cat, total: items.length, done, earned: items.length > 0 && done === items.length };
-  });
-  const total = TRAINING_ITEMS.length;
-  const done = TRAINING_ITEMS.filter((i) => isItemPassed(i, passed)).length;
-  return { byCat, total, done, allDone: total > 0 && done === total };
-}
