@@ -74,25 +74,16 @@ export default function Home() {
     <main className="min-h-screen" style={{ background: C.lightGray, fontFamily: "Calibri, 'Trebuchet MS', Arial, sans-serif" }}>
 
       <header style={{ background: C.charcoal }} className="px-6 py-5">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold" style={{ color: C.textLight, fontFamily: "Georgia, 'Times New Roman', serif" }}>
-              Down to Earth Compliance
-            </h1>
-            <p className="text-xs mt-0.5" style={{ color: C.textSubtle }}>
-              Colorado Erosion Control & Stormwater Management
-            </p>
-          </div>
-          <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer"
-            style={{ mixBlendMode: "screen" }}>
-            <Image
-              src="/images/dtec30-compact-on-dark.svg"
-              alt="DTEC 30 Years"
-              width={137}
-              height={34}
-            />
-          </a>
-        </div>
+        <h1 className="sr-only">DTEC Training</h1>
+        <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" className="block w-fit mx-auto">
+          <Image
+            src="/images/dtec30-compact-on-dark.svg"
+            alt="DTEC 30 Years"
+            width={190}
+            height={47}
+            priority
+          />
+        </a>
       </header>
 
       {/* Email progress banner */}

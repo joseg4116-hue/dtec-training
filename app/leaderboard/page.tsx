@@ -31,7 +31,7 @@ export default function LeaderboardPage() {
     <main className="min-h-screen flex flex-col" style={{ background: C.deep, fontFamily: "Calibri, 'Trebuchet MS', Arial, sans-serif" }}>
       <header className="flex items-center justify-between px-5 py-3" style={{ background: C.charcoal }}>
         <Link href="/" className="flex items-center gap-1 text-sm" style={{ color: C.subtle }}><Home size={15} /> Home</Link>
-        <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
+        <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer">
           <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
         </a>
         <div className="w-14" />

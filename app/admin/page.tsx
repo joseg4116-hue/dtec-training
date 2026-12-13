@@ -294,7 +294,7 @@ export default function AdminPage() {
               <p className="text-xs" style={{ color: C.textSubtle }}>DTEC Admin Dashboard</p>
             </div>
           </div>
-          <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
+          <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer">
             <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
           </a>
         </div>

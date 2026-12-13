@@ -203,14 +203,14 @@ export default function QuizPage() {
   if (phase === "ready") {
     return (
       <div className="min-h-screen flex flex-col" style={{ background: C.darkOverlay }}>
-        <header className="flex items-center justify-between px-5 py-3" style={{ background: C.charcoal }}>
+        <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-5 py-3" style={{ background: C.charcoal }}>
           <Link href="/" className="flex items-center gap-1 text-sm" style={{ color: C.textSubtle }}>
             <Home size={15} /> {t.home}
           </Link>
-          <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
+          <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer">
             <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
           </a>
-          <div className="w-16 flex justify-end">{muteBtn}</div>
+          <div className="flex justify-end">{muteBtn}</div>
         </header>
 
         <div className="flex-1 flex flex-col items-center justify-center px-6">
@@ -254,14 +254,14 @@ export default function QuizPage() {
     return (
       <div className="min-h-screen flex flex-col" style={{ background: C.darkOverlay }}>
         <Confetti fire={passed} />
-        <header className="flex items-center justify-between px-5 py-3" style={{ background: C.charcoal }}>
+        <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-5 py-3" style={{ background: C.charcoal }}>
           <Link href="/" className="flex items-center gap-1 text-sm" style={{ color: C.textSubtle }}>
             <Home size={15} /> {t.home}
           </Link>
-          <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
+          <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer">
             <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
           </a>
-          <div className="w-16 flex justify-end">{muteBtn}</div>
+          <div className="flex justify-end">{muteBtn}</div>
         </header>
 
         <div className="flex-1 flex flex-col items-center justify-center px-6 gap-6">
@@ -324,16 +324,17 @@ export default function QuizPage() {
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: C.darkOverlay }}>
-      <header className="flex items-center justify-between px-5 py-3" style={{ background: C.charcoal }}>
+      <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-5 py-3" style={{ background: C.charcoal }}>
         <Link href="/" className="flex items-center gap-1 text-sm" style={{ color: C.textSubtle }}>
           <Home size={15} /> {t.home}
         </Link>
-        <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
+        <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer">
           <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
         </a>
-        <div className="flex items-center gap-2">
-          <span className="text-xs" style={{ color: C.textSubtle, fontFamily: F.body }}>
-            {t.question} {current + 1} {t.of} {total}
+        <div className="flex items-center justify-end gap-2">
+          <span className="text-xs text-right" style={{ color: C.textSubtle, fontFamily: F.body }}>
+            <span className="hidden sm:inline">{t.question} {current + 1} {t.of} {total}</span>
+            <span className="sm:hidden whitespace-nowrap">{current + 1} / {total}</span>
           </span>
           {muteBtn}
         </div>

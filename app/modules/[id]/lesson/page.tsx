@@ -125,14 +125,14 @@ export default function LessonPage() {
     <div className="min-h-screen flex flex-col" style={{ background: "#1a1a1a" }}>
 
       {/* Top bar */}
-      <div className="flex items-center justify-between px-4 py-2 bg-black/40">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-2 bg-black/40">
         <Link href="/" className="text-white/60 hover:text-white flex items-center gap-1 text-sm">
           <Home size={15} /> Home
         </Link>
-        <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer" style={{ mixBlendMode: "screen" }}>
+        <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer">
           <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
         </a>
-        <span className="text-white/60 text-xs">{current + 1} / {total}</span>
+        <span className="text-white/60 text-xs text-right">{current + 1} / {total}</span>
       </div>
 
       {/* Progress bar */}
