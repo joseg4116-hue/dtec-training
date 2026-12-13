@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import IntroSplash from "@/components/IntroSplash";
 import VisitTracker from "@/components/VisitTracker";
 import "./globals.css";
 
@@ -15,7 +14,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <IntroSplash />
+        {/* Logo intro. Plain sync script on purpose: it must cover the page before first paint. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/dtec-intro.js" data-every="session" />
         <VisitTracker />
         {children}
       </body>

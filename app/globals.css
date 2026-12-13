@@ -78,29 +78,6 @@ body {
   min-height: 0;
 }
 
-.intro-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #2D2926;
-  opacity: 1;
-  overflow: hidden;
-  transition: opacity 0.4s ease;
-}
-.intro-splash-fade {
-  opacity: 0;
-  pointer-events: none;
-}
-.intro-splash-logo {
-  position: relative;
-  display: block;
-  width: min(340px, 78vw);
-  height: auto;
-}
-
 /* Quiz answer feedback */
 @keyframes answerPop {
   0%   { transform: scale(1); }
