@@ -196,7 +196,7 @@ export default function Home() {
 
               <div className={`accordion ${isOpen ? "accordion-open" : ""}`}>
                 <div>
-                <div className="p-6 space-y-6" style={{ background: C.lightGray }}>
+                <div className="p-3 space-y-4 sm:p-6 sm:space-y-6" style={{ background: C.lightGray }}>
                   {isEmpty && (
                     <p className="text-sm text-center py-4" style={{ color: C.textMuted }}>
                       New training modules coming soon.
@@ -214,30 +214,30 @@ export default function Home() {
                       <div key={num} className="rounded-2xl overflow-hidden shadow-sm"
                         style={{ background: C.textLight, border: `1px solid #D0CECA` }}>
 
-                        <div className="px-6 py-4 flex items-center gap-3"
+                        <div className="px-4 sm:px-6 py-4 flex items-center gap-3"
                           style={{ borderBottom: `3px solid ${C.yellow}` }}>
                           <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm shrink-0"
                             style={{ background: C.charcoal, color: C.yellow, fontFamily: "Georgia, serif" }}>
                             {String(num).padStart(2, "0")}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <h2 className="font-bold truncate" style={{ color: C.textDark, fontFamily: "Georgia, serif" }}>
+                            <h2 className="font-bold leading-snug" style={{ color: C.textDark, fontFamily: "Georgia, serif" }}>
                               {en?.title ?? es?.title}
                             </h2>
                             <p className="text-xs" style={{ color: C.textMuted }}>{en?.subtitle ?? es?.subtitle}</p>
                           </div>
                           {anyPassed && (
-                            <span className="pop-in-enter flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full shrink-0"
+                            <span className="pop-in-enter flex items-center gap-1 text-xs font-bold p-1.5 sm:px-2.5 sm:py-1 rounded-full shrink-0"
                               style={{ background: "#f0f7ee", color: "#2d6a2d" }}>
-                              <CheckCircle size={12} /> Passed
+                              <CheckCircle size={14} /> <span className="sr-only sm:not-sr-only">Passed</span>
                             </span>
                           )}
                         </div>
 
-                        <div className="px-6 pt-4 pb-3 grid grid-cols-2 gap-3">
+                        <div className="px-4 sm:px-6 pt-4 pb-3 grid grid-cols-2 gap-2 sm:gap-3">
                           {en && (
                             <Link href={`/modules/${en.id}/lesson`}
-                              className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
+                              className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
                               style={{ background: C.charcoal, color: C.textLight }}>
                               <BookOpen size={15} />
                               {enPassed ? "Review EN" : "Start English"}
@@ -245,7 +245,7 @@ export default function Home() {
                           )}
                           {es && (
                             <Link href={`/modules/${es.id}/lesson`}
-                              className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
+                              className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
                               style={{ background: C.charcoal, color: C.yellow }}>
                               <Globe size={15} />
                               {esPassed ? "Repasar ES" : "Iniciar Español"}
@@ -253,11 +253,11 @@ export default function Home() {
                           )}
                         </div>
 
-                        <div className="px-6 pb-5 grid grid-cols-2 gap-3 border-t pt-3"
+                        <div className="px-4 sm:px-6 pb-4 sm:pb-5 grid grid-cols-2 gap-2 sm:gap-3 border-t pt-3"
                           style={{ borderColor: "#E8E5E2" }}>
                           {en && (
                             <Link href={`/modules/${en.id}/quiz`}
-                              className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
+                              className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
                               style={{
                                 background: enPassed ? "#e8f5e9" : C.yellow,
                                 color: enPassed ? "#2d6a2d" : C.charcoal,
@@ -269,14 +269,14 @@ export default function Home() {
                           )}
                           {es && (
                             <Link href={`/modules/${es.id}/quiz`}
-                              className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
+                              className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
                               style={{
                                 background: esPassed ? "#e8f5e9" : C.yellow,
                                 color: esPassed ? "#2d6a2d" : C.charcoal,
                                 border: esPassed ? "1.5px solid #a5d6a7" : "none",
                               }}>
                               {esPassed ? <CheckCircle size={15} /> : <ClipboardList size={15} />}
-                              {esPassed ? "Aprobado (ES)" : "Examen Español"}
+                              {esPassed ? "Aprobado (ES)" : "Examen ES"}
                             </Link>
                           )}
                         </div>
@@ -288,29 +288,29 @@ export default function Home() {
                     <div className="rounded-2xl overflow-hidden shadow-sm"
                       style={{ background: C.textLight, border: `1px solid #D0CECA` }}>
 
-                      <div className="px-6 py-4 flex items-center gap-3"
+                      <div className="px-4 sm:px-6 py-4 flex items-center gap-3"
                         style={{ borderBottom: `3px solid ${C.yellow}` }}>
                         <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                           style={{ background: C.charcoal, color: C.yellow }}>
                           <FileText size={18} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h2 className="font-bold truncate" style={{ color: C.textDark, fontFamily: "Georgia, serif" }}>
+                          <h2 className="font-bold leading-snug" style={{ color: C.textDark, fontFamily: "Georgia, serif" }}>
                             Employee Handbook
                           </h2>
                           <p className="text-xs" style={{ color: C.textMuted }}>Policies, PTO, benefits — searchable reference</p>
                         </div>
                       </div>
 
-                      <div className="px-6 pt-4 pb-5 grid grid-cols-2 gap-3">
+                      <div className="px-4 sm:px-6 pt-4 pb-4 sm:pb-5 grid grid-cols-2 gap-2 sm:gap-3">
                         <Link href="/handbook"
-                          className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
+                          className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
                           style={{ background: C.charcoal, color: C.textLight }}>
                           <BookOpen size={15} />
                           Open English
                         </Link>
                         <Link href="/handbook#es"
-                          className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
+                          className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
                           style={{ background: C.charcoal, color: C.yellow }}>
                           <Globe size={15} />
                           Abrir Español
@@ -324,29 +324,29 @@ export default function Home() {
                     <div className="rounded-2xl overflow-hidden shadow-sm"
                       style={{ background: C.textLight, border: `1px solid #D0CECA` }}>
 
-                      <div className="px-6 py-4 flex items-center gap-3"
+                      <div className="px-4 sm:px-6 py-4 flex items-center gap-3"
                         style={{ borderBottom: `3px solid ${C.yellow}` }}>
                         <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                           style={{ background: C.charcoal, color: C.yellow }}>
                           <Signpost size={18} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h2 className="font-bold truncate" style={{ color: C.textDark, fontFamily: "Georgia, serif" }}>
+                          <h2 className="font-bold leading-snug" style={{ color: C.textDark, fontFamily: "Georgia, serif" }}>
                             Driver Training
                           </h2>
                           <p className="text-xs" style={{ color: C.textMuted }}>CO Road Signs — flashcards & practice test (EN/ES)</p>
                         </div>
                         {driverTrainingPassed && (
-                          <span className="pop-in-enter flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full shrink-0"
+                          <span className="pop-in-enter flex items-center gap-1 text-xs font-bold p-1.5 sm:px-2.5 sm:py-1 rounded-full shrink-0"
                             style={{ background: "#f0f7ee", color: "#2d6a2d" }}>
-                            <CheckCircle size={12} /> Passed
+                            <CheckCircle size={14} /> <span className="sr-only sm:not-sr-only">Passed</span>
                           </span>
                         )}
                       </div>
 
-                      <div className="px-6 pt-4 pb-5">
+                      <div className="px-4 sm:px-6 pt-4 pb-4 sm:pb-5">
                         <a href="/driver-training.html"
-                          className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
+                          className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 hover:opacity-90 transition-all duration-150 active:scale-[0.97]"
                           style={{ background: C.charcoal, color: C.textLight }}>
                           <BookOpen size={15} />
                           {driverTrainingPassed ? "Review Driver Training" : "Open Driver Training"}
@@ -364,44 +364,44 @@ export default function Home() {
                       <div key={`cs-${num}`} className="rounded-2xl overflow-hidden shadow-sm"
                         style={{ background: "#F7F6F5", border: `1px solid #D0CECA`, opacity: 0.75 }}>
 
-                        <div className="px-6 py-4 flex items-center gap-3"
+                        <div className="px-4 sm:px-6 py-4 flex items-center gap-3"
                           style={{ borderBottom: `3px solid #D0CECA` }}>
                           <div className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm shrink-0"
                             style={{ background: "#9A9590", color: "#FFFFFF", fontFamily: "Georgia, serif" }}>
                             {String(num).padStart(2, "0")}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <h2 className="font-bold truncate" style={{ color: C.textMuted, fontFamily: "Georgia, serif" }}>
+                            <h2 className="font-bold leading-snug" style={{ color: C.textMuted, fontFamily: "Georgia, serif" }}>
                               {en?.title ?? es?.title}
                             </h2>
                             <p className="text-xs" style={{ color: C.textSubtle }}>{en?.subtitle ?? es?.subtitle}</p>
                           </div>
                         </div>
 
-                        <div className="px-6 pt-4 pb-3 grid grid-cols-2 gap-3">
-                          <div className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium cursor-not-allowed"
+                        <div className="px-4 sm:px-6 pt-4 pb-3 grid grid-cols-2 gap-2 sm:gap-3">
+                          <div className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 cursor-not-allowed"
                             style={{ background: "#DEDBD8", color: "#9A9590" }}>
                             <BookOpen size={15} />
                             Start English
                           </div>
-                          <div className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium cursor-not-allowed"
+                          <div className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 cursor-not-allowed"
                             style={{ background: "#DEDBD8", color: "#9A9590" }}>
                             <Globe size={15} />
                             Iniciar Español
                           </div>
                         </div>
 
-                        <div className="px-6 pb-5 grid grid-cols-2 gap-3 border-t pt-3"
+                        <div className="px-4 sm:px-6 pb-4 sm:pb-5 grid grid-cols-2 gap-2 sm:gap-3 border-t pt-3"
                           style={{ borderColor: "#E8E5E2" }}>
-                          <div className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium cursor-not-allowed"
+                          <div className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 cursor-not-allowed"
                             style={{ background: "#DEDBD8", color: "#9A9590" }}>
                             <ClipboardList size={15} />
                             Quiz English
                           </div>
-                          <div className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium cursor-not-allowed"
+                          <div className="flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-sm text-center leading-tight font-medium max-[359px]:[&>svg]:hidden [&>svg]:shrink-0 cursor-not-allowed"
                             style={{ background: "#DEDBD8", color: "#9A9590" }}>
                             <ClipboardList size={15} />
-                            Examen Español
+                            Examen ES
                           </div>
                         </div>
 
