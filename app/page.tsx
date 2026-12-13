@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Arrow, EmailForm, TopBar } from "@/components/CrewUI";
+import { Arrow, btnDark, EmailForm, LangButton, rowText as row, TopBar } from "@/components/CrewUI";
 import { listTrainings, SECTIONS } from "@/lib/trainings";
 import { useCrew } from "@/lib/useCrew";
 
 const SKIP_KEY = "dtec_email_skip";
-const row = "flex min-h-[62px] w-full items-center justify-between gap-4 py-3 text-left text-[21px] leading-tight font-medium tracking-[-0.01em]";
 
 export default function Home() {
   const { lang, setLang, email, setEmail, passed, ready } = useCrew();
@@ -21,7 +20,7 @@ export default function Home() {
 
   return (
     <div className="crew-ui">
-      <TopBar lang={lang} setLang={setLang}
+      <TopBar right={<LangButton lang={lang} setLang={setLang} />}
         left={<Link href="/progress" className="-ml-2 inline-block px-2 py-3">{es ? "Progreso" : "Progress"}</Link>} />
 
       <div className="bg-[#d4c304]">
@@ -36,7 +35,7 @@ export default function Home() {
                   {next.name}
                 </h1>
               </div>
-              <a href={next.lesson} className="flex items-center justify-between bg-[#2d2926] px-5 py-[17px] text-lg font-medium text-white active:bg-black">
+              <a href={next.lesson} className={btnDark}>
                 {es ? "Empezar lección" : "Start lesson"} <Arrow />
               </a>
             </>
@@ -77,7 +76,7 @@ export default function Home() {
               })}
               {s.key === "welcome" && (
                 <li className="border-t border-[#e4e2df]">
-                  <a href={es ? "/handbook#es" : "/handbook"} className={row}>
+                  <a href="/handbook" className={row}>
                     {es ? "Manual del Empleado" : "Employee Handbook"} <Arrow />
                   </a>
                 </li>

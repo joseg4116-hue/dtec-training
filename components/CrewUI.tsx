@@ -13,19 +13,33 @@ export function Arrow({ back = false }: { back?: boolean }) {
   );
 }
 
-export function TopBar({ lang, setLang, left }: { lang: Lang; setLang: (l: Lang) => void; left: React.ReactNode }) {
+export const btnDark = "flex w-full items-center justify-between gap-4 bg-[#2d2926] px-5 py-[17px] text-lg font-medium text-white active:bg-black";
+export const btnLine = "flex w-full items-center justify-between gap-4 px-5 py-[17px] text-lg font-medium shadow-[inset_0_0_0_1.5px_#2d2926] active:bg-[#f1f0ee]";
+export const rowText = "flex min-h-[62px] w-full items-center justify-between gap-4 py-3 text-left text-[21px] leading-tight font-medium tracking-[-0.01em]";
+
+export function TopBar({ left, right }: { left: React.ReactNode; right: React.ReactNode }) {
   return (
-    <header className="mx-auto grid max-w-xl grid-cols-[1fr_auto_1fr] items-center px-6 py-2 text-[15px] font-medium">
+    <header className="mx-auto grid w-full max-w-xl grid-cols-[1fr_auto_1fr] items-center px-6 py-2 text-[15px] font-medium">
       <div>{left}</div>
       <Link href="/" aria-label="DTEC Training">
         <Image src="/images/dtec30-on-light.svg" alt="DTEC 30 Years" width={121} height={30} priority />
       </Link>
-      <button type="button" lang={lang === "en" ? "es" : "en"} onClick={() => setLang(lang === "en" ? "es" : "en")}
-        className="-mr-2 justify-self-end px-2 py-3">
-        {lang === "en" ? "Español" : "English"}
-      </button>
+      <div className="justify-self-end">{right}</div>
     </header>
   );
+}
+
+export function LangButton({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
+  const other = lang === "en" ? "es" : "en";
+  return (
+    <button type="button" lang={other} onClick={() => setLang(other)} className="-mr-2 px-2 py-3">
+      {other === "es" ? "Español" : "English"}
+    </button>
+  );
+}
+
+export function BackLink({ href = "/", children }: { href?: string; children: React.ReactNode }) {
+  return <Link href={href} className="-ml-1 inline-flex items-center gap-1.5 py-3"><Arrow back /> {children}</Link>;
 }
 
 export function EmailForm({ lang, onSave, onSkip }: { lang: Lang; onSave: (email: string) => void; onSkip?: () => void }) {

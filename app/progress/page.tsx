@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Arrow, EmailForm, TopBar } from "@/components/CrewUI";
+import { Arrow, BackLink, EmailForm, LangButton, TopBar } from "@/components/CrewUI";
 import { listTrainings, SECTIONS } from "@/lib/trainings";
 import { useCrew } from "@/lib/useCrew";
 
@@ -14,8 +14,7 @@ export default function ProgressPage() {
 
   return (
     <div className="crew-ui">
-      <TopBar lang={lang} setLang={setLang}
-        left={<Link href="/" className="-ml-1 inline-flex items-center gap-1.5 py-3"><Arrow back /> {es ? "Inicio" : "Home"}</Link>} />
+      <TopBar left={<BackLink>{es ? "Inicio" : "Home"}</BackLink>} right={<LangButton lang={lang} setLang={setLang} />} />
 
       {ready && (!email || editing) ? (
         <div className="bg-[#d4c304]">

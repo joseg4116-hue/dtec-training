@@ -42,3 +42,10 @@ export function listTrainings(lang: Lang, passed: Set<string>): Training[] {
     };
   });
 }
+
+/** Short name of the training a module id belongs to, e.g. "04-es" -> "Protección de Inlets". */
+export function trainingName(moduleId: string, lang: Lang) {
+  const item = TRAINING_ITEMS.find((i) => i.ids.includes(moduleId));
+  const key = item?.ids.find((id) => NAMES[id]);
+  return (key && NAMES[key][lang]) ?? item?.title ?? "";
+}

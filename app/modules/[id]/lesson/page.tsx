@@ -1,14 +1,10 @@
 "use client";
 import { useParams } from "next/navigation";
 import { useState, useEffect, useCallback, useRef } from "react";
-import {
-  ChevronLeft, ChevronRight, Home, ClipboardList,
-  Volume2, VolumeX, Repeat,
-} from "lucide-react";
 import { modules } from "@/data/modules";
 import SlideRenderer from "@/components/slides/SlideRenderer";
 import Link from "next/link";
-import Image from "next/image";
+import { Arrow, BackLink, btnDark, btnLine, TopBar } from "@/components/CrewUI";
 import { useSpeech } from "@/hooks/useSpeech";
 import { getSlideSegments } from "@/lib/getSlideSegments";
 import { useActivityTracker } from "@/hooks/useActivityTracker";
@@ -79,13 +75,14 @@ export default function LessonPage() {
   }, [current, autoPlay]);
 
   if (!module) return (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: "#1a1a1a" }}>
-      <p className="text-white/50">Module not found.</p>
+    <div className="crew-ui">
+      <TopBar left={<BackLink>Home</BackLink>} right={null} />
+      <p className="mx-auto max-w-xl px-6 pt-12 text-[28px] font-semibold">Lesson not found.</p>
     </div>
   );
 
   const slide   = module.slides[current];
-  const progress = ((current + 1) / total) * 100;
+  const es = module.lang === "es";
 
   const prev = () => current > 0         && goTo(current - 1, "back");
   const next = () => current < total - 1 && goTo(current + 1, "forward");
@@ -121,97 +118,52 @@ export default function LessonPage() {
     }
   }
 
+  const tool = (on: boolean) => `px-3 py-3 ${on ? "bg-[#d4c304]" : "active:bg-[#f1f0ee]"}`;
+
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "#1a1a1a" }}>
+    <div className="crew-ui flex flex-col">
+      <TopBar left={<BackLink>{es ? "Inicio" : "Home"}</BackLink>} right={<span className="tabular-nums">{current + 1} / {total}</span>} />
 
-      {/* Top bar */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-2 bg-black/40">
-        <Link href="/" className="text-white/60 hover:text-white flex items-center gap-1 text-sm">
-          <Home size={15} /> Home
-        </Link>
-        <a href="https://trustdtec.com" target="_blank" rel="noopener noreferrer">
-          <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={97} height={24} />
-        </a>
-        <span className="text-white/60 text-xs text-right">{current + 1} / {total}</span>
+      {/* Progress: one segment per slide, tap to jump */}
+      <div className="mx-auto flex w-full max-w-5xl gap-[3px] px-6">
+        {module.slides.map((_, i) => (
+          <button key={i} type="button" onClick={() => goTo(i, i > current ? "forward" : "back")}
+            aria-label={`${es ? "Diapositiva" : "Slide"} ${i + 1}`} aria-current={i === current ? "step" : undefined} className="min-w-0 flex-1 py-2.5">
+            <span className={`block h-[5px] ${i <= current ? "bg-[#d4c304]" : "bg-[#e4e2df]"}`} />
+          </button>
+        ))}
       </div>
 
-      {/* Progress bar */}
-      <div className="h-1 bg-white/10">
-        <div
-          className={`h-full transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${current === total - 1 ? "progress-complete" : ""}`}
-          style={{ width: `${progress}%`, background: "#C8A84B" }}
-        />
-      </div>
-
-      {/* Slide — key forces remount → CSS animation fires */}
-      <div className="flex-1 flex items-center justify-center p-4" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ touchAction: "pan-y" }}>
-        <div
-          key={current}
-          className={`relative w-full max-w-4xl rounded-2xl overflow-hidden shadow-2xl ${direction === "forward" ? "slide-enter-forward" : "slide-enter-back"}`}
-          style={{ aspectRatio: "16/9" }}
-        >
+      {/* Slide: key forces remount so the CSS animation fires */}
+      <div className="flex flex-1 items-center justify-center overflow-x-clip sm:px-6" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ touchAction: "pan-y" }}>
+        <div key={current}
+          className={`lesson-slide relative overflow-hidden shadow-[0_0_0_1px_#e4e2df] ${direction === "forward" ? "slide-enter-forward" : "slide-enter-back"}`}>
           <SlideRenderer slide={slide} moduleNum={module.moduleNum} lang={module.lang} activeIndex={activeIndex} />
         </div>
       </div>
 
-      {/* Take quiz CTA — last slide */}
-      {current === total - 1 && (
-        <div className="fade-up-enter flex justify-center pb-2">
-          <Link
-            href={`/modules/${id}/quiz`}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-transform duration-150 active:scale-95"
-            style={{ background: "#C9B10A", color: "#2D2926", fontFamily: "Calibri, sans-serif" }}
-          >
-            <ClipboardList size={16} />
-            {id.endsWith("-es") ? "Tomar el Examen" : "Take the Quiz"}
-          </Link>
+      <div className="mx-auto w-full max-w-xl px-6 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+20px)]">
+        <div className="-mx-3 mb-2 flex items-center justify-between text-[15px] font-medium">
+          <button type="button" onClick={toggleSpeech} className={tool(isPlaying && !autoPlay)}>
+            {isPlaying && !autoPlay ? (es ? "Detener" : "Stop") : (es ? "Escuchar" : "Listen")}
+          </button>
+          <button type="button" onClick={toggleAutoPlay} aria-pressed={autoPlay} className={tool(autoPlay)}>
+            {autoPlay ? (es ? "Detener todo" : "Stop all") : (es ? "Escuchar todo" : "Listen to all")}
+          </button>
+          <button type="button" onClick={cycleRate} aria-label={`${es ? "Velocidad" : "Speed"} ${rate}×`} className={`${tool(false)} tabular-nums`}>{rate}×</button>
         </div>
-      )}
-
-      {/* Navigation */}
-      <div className="flex items-center justify-center gap-4 pb-6">
-        <button onClick={prev} disabled={current === 0}
-          className="w-12 h-12 rounded-full flex items-center justify-center text-white disabled:opacity-30 hover:bg-white/10 transition-all duration-150 active:scale-90">
-          <ChevronLeft size={28} />
-        </button>
-
-        {/* Dot indicators */}
-        <div className="flex gap-1.5">
-          {module.slides.map((_, i) => (
-            <button key={i} onClick={() => goTo(i, i > current ? "forward" : "back")}
-              className="w-2 h-2 rounded-full transition-all duration-200 ease-out"
-              style={{ background: i === current ? "#C8A84B" : "rgba(255,255,255,0.3)", transform: i === current ? "scale(1.4)" : "scale(1)" }}
-            />
-          ))}
+        <div className="grid grid-cols-[auto_1fr] gap-2">
+          <button type="button" onClick={prev} disabled={current === 0} aria-label={es ? "Anterior" : "Back"}
+            className={`${btnLine} disabled:opacity-30`}><Arrow back /></button>
+          {current === total - 1 ? (
+            <Link href={`/modules/${id}/quiz`} className="flex items-center justify-between gap-4 bg-[#d4c304] px-5 py-[17px] text-lg font-medium">
+              {es ? "Tomar el examen" : "Take the quiz"} <Arrow />
+            </Link>
+          ) : (
+            <button type="button" onClick={next} className={btnDark}>{es ? "Siguiente" : "Next"} <Arrow /></button>
+          )}
         </div>
-
-        <button onClick={next} disabled={current === total - 1}
-          className="w-12 h-12 rounded-full flex items-center justify-center text-white disabled:opacity-30 hover:bg-white/10 transition-all duration-150 active:scale-90">
-          <ChevronRight size={28} />
-        </button>
-
-        {/* Read aloud */}
-        <button onClick={toggleSpeech} title={isPlaying ? "Stop" : "Read slide aloud"}
-          className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-150 active:scale-90"
-          style={{ background: isPlaying && !autoPlay ? "#C8A84B" : "rgba(255,255,255,0.1)", color: isPlaying && !autoPlay ? "#1a1a1a" : "white" }}>
-          {isPlaying && !autoPlay ? <VolumeX size={22} /> : <Volume2 size={22} />}
-        </button>
-
-        {/* Auto-play */}
-        <button onClick={toggleAutoPlay} title={autoPlay ? "Stop auto-play" : "Auto-play all slides"}
-          className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-150 active:scale-90"
-          style={{ background: autoPlay ? "#C8A84B" : "rgba(255,255,255,0.1)", color: autoPlay ? "#1a1a1a" : "white" }}>
-          <Repeat size={20} />
-        </button>
-
-        {/* Speed */}
-        <button onClick={cycleRate} title="Playback speed"
-          className="px-3 h-9 rounded-full text-xs font-bold transition-all duration-150 hover:bg-white/10 active:scale-90"
-          style={{ background: "rgba(255,255,255,0.1)", color: "white", minWidth: "44px" }}>
-          {rate}×
-        </button>
       </div>
-
     </div>
   );
 }

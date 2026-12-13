@@ -12,13 +12,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
@@ -127,3 +120,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .crew-ui :focus-visible { outline: 2px solid #2d2926; outline-offset: 2px; }
+
+/* Lesson slide: as wide as the screen allows without pushing the buttons off it */
+.lesson-slide { width: 100%; max-width: 64rem; aspect-ratio: 16 / 9; }
+@media (max-height: 499px) { .lesson-slide { max-width: calc((100vh - 96px) * 16 / 9); } } /* phone held sideways: whole slide visible */
+@media (min-height: 500px) { .lesson-slide { max-width: min(64rem, calc((100vh - 250px) * 16 / 9)); } }

@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import { C } from "./theme";
 
 function escapeRegExp(s: string) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -13,7 +12,7 @@ export function Highlighted({ text, query }: { text: string; query: string }) {
     <>
       {parts.map((part, i) =>
         part.toLowerCase() === q.toLowerCase() ? (
-          <mark key={i} style={{ background: C.yellow, color: C.charcoal, borderRadius: 2 }}>
+          <mark key={i} className="bg-[#d4c304] text-inherit">
             {part}
           </mark>
         ) : (
