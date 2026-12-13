@@ -2,9 +2,10 @@
 import { modules } from "@/data/modules";
 import { CATEGORIES } from "@/lib/progress";
 import ProgressPanel from "@/components/ProgressPanel";
+import { Category } from "@/types/module";
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpen, Globe, ClipboardList, CheckCircle, ChevronDown, FileText, Signpost } from "lucide-react";
+import { BookOpen, Globe, ClipboardList, CheckCircle, ChevronDown, FileText, Signpost, TrendingUp } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
 const EMAIL_KEY = "dtec_email";
@@ -26,10 +27,17 @@ export default function Home() {
   const [editing, setEditing]   = useState(false);
   const [passed, setPassed]     = useState<Record<string, boolean>>({});
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [progressOpen, setProgressOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   function toggleCategory(key: string) {
     setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
+
+  function openCategory(key: Category) {
+    setExpanded((prev) => ({ ...prev, [key]: true }));
+    // Wait for the section to finish opening, or the page is too short to scroll it to the top.
+    setTimeout(() => document.getElementById(`cat-${key}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 320);
   }
 
   useEffect(() => {
@@ -89,6 +97,11 @@ export default function Home() {
       {/* Email progress banner */}
       <div style={{ background: "#3A3530" }} className="px-6 py-3">
         <div className="max-w-2xl mx-auto">
+          {!email && (
+            <p className="text-xs mb-2" style={{ color: C.textSubtle }}>
+              Enter your email to save your progress · Escribe tu correo para guardar tu progreso
+            </p>
+          )}
           {editing || !email ? (
             <form onSubmit={saveEmail} className="flex items-center gap-2">
               <input
@@ -132,16 +145,43 @@ export default function Home() {
       </div>
 
       <div className="max-w-2xl mx-auto px-6 py-8 space-y-4">
-        {email && !editing && (
-          <ProgressPanel passed={new Set(Object.keys(passed).filter((k) => passed[k]))} />
-        )}
+        {/* My Progress: closed until the user chooses to look at it */}
+        <div className="fade-up-enter rounded-2xl overflow-hidden shadow-sm" style={{ background: C.charcoal, animationDuration: "0.6s" }}>
+          <button type="button" onClick={() => setProgressOpen((o) => !o)} aria-expanded={progressOpen}
+            className="w-full flex items-center justify-between px-6 py-4 transition-transform duration-150 active:scale-[0.99]">
+            <span className="flex items-center gap-2.5 font-bold text-left max-[359px]:text-sm" style={{ color: C.yellow, fontFamily: "Georgia, serif" }}>
+              <TrendingUp size={18} /> My Progress · Mi Progreso
+            </span>
+            <ChevronDown size={18}
+              className="transition-transform duration-200 shrink-0"
+              style={{ color: C.yellow, transform: progressOpen ? "rotate(180deg)" : "rotate(0deg)" }} />
+          </button>
+          <div className={`accordion ${progressOpen ? "accordion-open" : ""}`}>
+            <div>
+              {progressOpen && (email ? (
+                <ProgressPanel passed={new Set(Object.keys(passed).filter((k) => passed[k]))} onOpenCategory={openCategory} />
+              ) : (
+                <div className="px-6 pb-5">
+                  <p className="text-sm" style={{ color: C.textSubtle }}>
+                    Enter your email to see your progress.<br />Escribe tu correo para ver tu progreso.
+                  </p>
+                  <button type="button" onClick={() => inputRef.current?.focus()}
+                    className="mt-3 px-4 py-2 rounded-lg text-sm font-bold transition-transform duration-150 active:scale-95"
+                    style={{ background: C.yellow, color: C.charcoal }}>
+                    Enter email · Escribir correo
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
         {CATEGORIES.map((cat, ci) => {
           const isOpen = !!expanded[cat.key];
           const isEmpty = cat.visible.length === 0 && cat.comingSoon.length === 0 && cat.key !== "advanced";
 
           return (
-            <div key={cat.key} className="fade-up-enter rounded-2xl overflow-hidden shadow-sm"
-              style={{ background: C.textLight, border: `1px solid #D0CECA`, animationDuration: "0.6s", animationDelay: `${ci * 160}ms` }}>
+            <div key={cat.key} id={`cat-${cat.key}`} className="fade-up-enter scroll-mt-4 rounded-2xl overflow-hidden shadow-sm"
+              style={{ background: C.textLight, border: `1px solid #D0CECA`, animationDuration: "0.6s", animationDelay: `${(ci + 1) * 160}ms` }}>
 
               <button type="button" onClick={() => toggleCategory(cat.key)}
                 className="w-full flex items-center justify-between px-6 py-4 transition-transform duration-150 active:scale-[0.99]"

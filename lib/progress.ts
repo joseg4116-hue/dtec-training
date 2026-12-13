@@ -25,6 +25,19 @@ export function isItemPassed(item: TrainingItem, passed: Set<string>) {
   return item.ids.some((id) => passed.has(id));
 }
 
+/** First training not passed yet, in home-page order, with a link per language. */
+export function nextItem(passed: Set<string>) {
+  const item = TRAINING_ITEMS.find((i) => !isItemPassed(i, passed));
+  if (!item) return null;
+  const links = item.ids.map((id) => {
+    const lang = modules.find((m) => m.id === id)?.lang;
+    return lang
+      ? { href: `/modules/${id}/lesson`, label: lang === "es" ? "Español" : "English" }
+      : { href: "/driver-training.html", label: "Open · Abrir" };
+  });
+  return { title: item.title, links };
+}
+
 export function summarize(passed: Set<string>) {
   const byCat = CATEGORIES.map((cat) => {
     const items = TRAINING_ITEMS.filter((i) => i.category === cat.key);

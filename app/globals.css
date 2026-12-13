@@ -98,7 +98,7 @@ body {
 /* Earned badge: one-time shine sweep */
 @keyframes badgeShine {
   from { transform: translateX(-120%) skewX(-20deg); }
-  to   { transform: translateX(220%) skewX(-20deg); }
+  to   { transform: translateX(220%) skewX(-20deg); opacity: 0; }
 }
 .badge-earned { position: relative; overflow: hidden; }
 .badge-earned::after {
