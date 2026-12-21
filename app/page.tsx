@@ -50,6 +50,13 @@ export default function Home() {
           <section key={s.key}>
             <h2 className="pt-9 pb-2 text-[15px] font-medium text-[#6b6763]">{s.name[lang]}</h2>
             <ul>
+              {s.key === "welcome" && (
+                <li className="border-t border-[#e4e2df]">
+                  <a href={`/modules/orientation-${lang}/lesson`} className={row}>
+                    {es ? "Orientación" : "New Hire Orientation"} <Arrow />
+                  </a>
+                </li>
+              )}
               {trainings.filter((t) => t.category === s.key).map((t) => {
                 const isOpen = open === t.id;
                 return (

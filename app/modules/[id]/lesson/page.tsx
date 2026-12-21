@@ -155,7 +155,11 @@ export default function LessonPage() {
         <div className="grid grid-cols-[auto_1fr] gap-2">
           <button type="button" onClick={prev} disabled={current === 0} aria-label={es ? "Anterior" : "Back"}
             className={`${btnLine} disabled:opacity-30`}><Arrow back /></button>
-          {current === total - 1 ? (
+          {current === total - 1 && module.info ? (
+            <Link href="/" className="flex items-center justify-between gap-4 bg-[#d4c304] px-5 py-[17px] text-lg font-medium">
+              {es ? "Listo" : "Done"} <Arrow />
+            </Link>
+          ) : current === total - 1 ? (
             <Link href={`/modules/${id}/quiz`} className="flex items-center justify-between gap-4 bg-[#d4c304] px-5 py-[17px] text-lg font-medium">
               {es ? "Tomar el examen" : "Take the quiz"} <Arrow />
             </Link>

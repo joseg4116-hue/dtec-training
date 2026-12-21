@@ -123,6 +123,8 @@ export type Module = {
   moduleNum: number;
   lang: Lang;
   category: Category;
+  /** Reference material: no quiz and not counted as a training. */
+  info?: boolean;
   title: string;
   subtitle: string;
   slides: Slide[];
