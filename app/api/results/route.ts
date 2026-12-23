@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { isAdmin } from "@/lib/adminAuth";
+import { adminRows } from "@/lib/managers";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -39,22 +40,15 @@ export async function GET(req: NextRequest) {
     if (!isAdmin(req)) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
-    const { data, error } = await getSupabaseAdmin()
-      .from("quiz_results")
-      .select("*")
-      .order("taken_at", { ascending: false });
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    return NextResponse.json({ results: data });
+    const { rows, error } = await adminRows("results");
+    if (error) return NextResponse.json({ error }, { status: 500 });
+    return NextResponse.json({ results: rows });
   }
 
   if (email) {
-    const { data, error } = await getSupabaseAdmin()
-      .from("quiz_results")
-      .select("module_id")
-      .eq("name", email)
-      .eq("passed", true);
+    const { data, error } = await getSupabaseAdmin().rpc("crew_passed", { p_email: email });
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    return NextResponse.json({ passed: data?.map((r) => r.module_id) ?? [] });
+    return NextResponse.json({ passed: data ?? [] });
   }
 
   return NextResponse.json({ error: "Missing key or email param" }, { status: 400 });

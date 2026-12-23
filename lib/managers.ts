@@ -35,6 +35,15 @@ export async function onb<T = Record<string, unknown>>(action: string, id?: stri
   return out;
 }
 
+/** All quiz results or activity, newest first, for the results dashboard. */
+export async function adminRows(what: "results" | "events") {
+  await onb("claim"); // links the database to the password the first time
+  const { data, error } = await getSupabaseAdmin().rpc("admin_rows", { p_key: sign("onboarding-db"), p_what: what });
+  const problem = error?.message ?? data?.error;
+  if (problem) { console.error("admin_rows", what, problem); return { rows: [], error: problem as string }; }
+  return { rows: data.rows as unknown[], error: null };
+}
+
 let docsKey: Buffer | null = null;
 /** The forms are encrypted in this repo because the repo is public. The key is in the database. */
 export async function readDoc(id: string) {
