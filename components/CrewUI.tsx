@@ -1,21 +1,46 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Lang } from "@/types/module";
 
 export function Arrow({ back = false }: { back?: boolean }) {
   return (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"
-      className={`shrink-0 ${back ? "rotate-180" : ""}`}>
+      className={`arrow shrink-0 ${back ? "rotate-180" : ""}`}>
       <path d="M3 10h13M11 4.5 16.5 10 11 15.5" />
     </svg>
   );
 }
 
-export const btnDark = "flex w-full items-center justify-between gap-4 bg-[#2d2926] px-5 py-[17px] text-lg font-medium text-white active:bg-black";
-export const btnLine = "flex w-full items-center justify-between gap-4 px-5 py-[17px] text-lg font-medium shadow-[inset_0_0_0_1.5px_#2d2926] active:bg-[#f1f0ee]";
-export const rowText = "flex min-h-[62px] w-full items-center justify-between gap-4 py-3 text-left text-[21px] leading-tight font-medium tracking-[-0.01em]";
+export const btnDark = "press flex w-full items-center justify-between gap-4 bg-[#2d2926] px-5 py-[17px] text-lg font-medium text-white active:bg-black";
+export const btnLine = "press flex w-full items-center justify-between gap-4 px-5 py-[17px] text-lg font-medium shadow-[inset_0_0_0_1.5px_#2d2926] active:bg-[#f1f0ee]";
+export const rowText = "press flex min-h-[62px] w-full items-center justify-between gap-4 py-3 text-left text-[21px] leading-tight font-medium tracking-[-0.01em]";
+
+/** Light haptic tap on phones that support it (Android). Silent elsewhere. */
+export function buzz(pattern: number | number[] = 8) {
+  if (typeof navigator === "undefined" || !navigator.vibrate) return;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  try { navigator.vibrate(pattern); } catch {}
+}
+
+/** Number that counts up from 0 to `to` on mount. Writes to the DOM directly, no re-renders. */
+export function CountUp({ to, ms = 900 }: { to: number; ms?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || to === 0 || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0; const start = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / ms);
+      el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    el.textContent = "0"; raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); el.textContent = String(to); };
+  }, [to, ms]);
+  return <span ref={ref}>{to}</span>;
+}
 
 export function TopBar({ left, right }: { left: React.ReactNode; right: React.ReactNode }) {
   return (
@@ -46,7 +71,7 @@ export function EmailForm({ lang, onSave, onSkip }: { lang: Lang; onSave: (email
   const [draft, setDraft] = useState("");
   const es = lang === "es";
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSave(draft); }}>
+    <form className="reveal" onSubmit={(e) => { e.preventDefault(); onSave(draft); }}>
       <label htmlFor="crew-email" className="block text-[34px] leading-[1.08] font-semibold tracking-[-0.02em]">
         {es ? "¿Cuál es tu correo?" : "What’s your email?"}
       </label>
@@ -54,7 +79,7 @@ export function EmailForm({ lang, onSave, onSkip }: { lang: Lang; onSave: (email
       <input id="crew-email" type="email" required autoComplete="email" inputMode="email" value={draft}
         onChange={(e) => setDraft(e.target.value)} placeholder={es ? "tu@correo.com" : "you@email.com"}
         className="w-full rounded-none bg-white px-5 py-4 text-lg text-[#2d2926] outline-none placeholder:text-[#6b6763] focus:ring-2 focus:ring-[#2d2926]" />
-      <button type="submit" className="mt-2 flex w-full items-center justify-between bg-[#2d2926] px-5 py-[17px] text-lg font-medium text-white active:bg-black">
+      <button type="submit" className="press mt-2 flex w-full items-center justify-between bg-[#2d2926] px-5 py-[17px] text-lg font-medium text-white active:bg-black">
         {es ? "Continuar" : "Continue"} <Arrow />
       </button>
       {onSkip && (

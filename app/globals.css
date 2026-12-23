@@ -125,3 +125,56 @@ body {
 .lesson-slide { width: 100%; max-width: 64rem; aspect-ratio: 16 / 9; }
 @media (max-height: 499px) { .lesson-slide { max-width: calc((100vh - 96px) * 16 / 9); } } /* phone held sideways: whole slide visible */
 @media (min-height: 500px) { .lesson-slide { max-width: min(64rem, calc((100vh - 250px) * 16 / 9)); } }
+
+/* ── Motion layer (2026): purposeful, quick, feedback-first ─────────────────
+   All of it is switched off by the prefers-reduced-motion rule above. */
+:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Page-to-page: native cross-document view transitions (full page loads) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vtOut 0.18s ease-in both; }
+::view-transition-new(root) { animation: vtIn 0.32s var(--ease-out) both; }
+@keyframes vtOut { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vtIn  { from { opacity: 0; transform: translateY(12px); } }
+
+/* Entrance: soft blur-up reveal, staggered with --i */
+@keyframes blurUp {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+.reveal { animation: blurUp 0.6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+.rise { animation: rise 0.45s var(--ease-out) both; animation-delay: calc(80ms + var(--i, 0) * 35ms); }
+
+/* Tactile press: buttons and rows sink a little, arrows nudge forward */
+.press { transition: transform 0.18s var(--ease-spring), background-color 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
+.press:active { transform: scale(0.975); }
+.press .arrow { transition: transform 0.25s var(--ease-spring); }
+@media (hover: hover) { .press:hover .arrow { transform: translateX(4px); } }
+.press:active .arrow { transform: translateX(6px); }
+
+/* Section headers: mustard bar grows in as the header scrolls into view */
+.bar-grow { position: relative; }
+.bar-grow::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #d4c304;
+  transform-origin: top; animation: barGrow 0.5s var(--ease-out) 0.15s both;
+}
+@keyframes barGrow { from { transform: scaleY(0); } }
+@supports (animation-timeline: view()) {
+  .bar-grow::before { animation: barGrow linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+}
+
+/* Progress bars fill from the left */
+.fill-grow { transform-origin: left; animation: fillGrow 0.9s var(--ease-out) both; animation-delay: calc(200ms + var(--i, 0) * 90ms); }
+@keyframes fillGrow { from { transform: scaleX(0); } }
+
+/* Accordion chevron-free hint: open row's top rule animates darker */
+.row-rule { transition: border-color 0.25s, border-width 0.25s; }
+
+/* Big result number lands with a springy pop */
+@keyframes scorePop { 0% { opacity: 0; transform: scale(0.6); } 60% { opacity: 1; transform: scale(1.06); } 100% { transform: scale(1); } }
+.score-pop { display: inline-block; transform-origin: left bottom; animation: scorePop 0.7s var(--ease-spring) 0.15s both; }
+
+/* Bottom action sheet slides up */
+@keyframes sheetUp { from { transform: translateY(100%); } }
+.sheet-up { animation: sheetUp 0.35s var(--ease-out) both; }

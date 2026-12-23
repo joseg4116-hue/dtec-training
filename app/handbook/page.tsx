@@ -90,7 +90,7 @@ export default function HandbookPage() {
   return (
     <div className="crew-ui">
       <TopBar left={<BackLink>{t.home}</BackLink>} right={<LangButton lang={lang} setLang={setLang} />} />
-      <h1 className="mx-auto max-w-xl px-6 pt-9 pb-5 text-[44px] leading-none font-semibold tracking-[-0.025em]">{t.heading}</h1>
+      <h1 className="reveal mx-auto max-w-xl px-6 pt-9 pb-5 text-[44px] leading-none font-semibold tracking-[-0.025em]">{t.heading}</h1>
 
       <div className="sticky top-0 z-10 bg-white">
         <div className="mx-auto max-w-xl px-6 py-3">

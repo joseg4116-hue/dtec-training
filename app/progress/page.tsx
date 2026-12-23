@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Arrow, BackLink, EmailForm, LangButton, TopBar } from "@/components/CrewUI";
+import { Arrow, BackLink, CountUp, EmailForm, LangButton, TopBar } from "@/components/CrewUI";
 import { listTrainings, SECTIONS } from "@/lib/trainings";
 import { useCrew } from "@/lib/useCrew";
 
@@ -33,23 +33,23 @@ export default function ProgressPage() {
           )}
           {ready && !failed && (
             <>
-              <p className="pt-9 text-[128px] leading-[0.9] font-semibold tracking-[-0.05em] max-[359px]:text-[104px]">
-                {done}<span className="text-[#a8a49f]">/{trainings.length}</span>
+              <p className="reveal pt-9 text-[128px] leading-[0.9] font-semibold tracking-[-0.05em] max-[359px]:text-[104px]">
+                <CountUp to={done} /><span className="text-[#a8a49f]">/{trainings.length}</span>
               </p>
-              <p className="pt-3 pb-9 text-[21px]">{es ? "capacitaciones aprobadas" : "trainings passed"}</p>
+              <p style={{ "--i": 1 } as React.CSSProperties} className="reveal pt-3 pb-9 text-[21px]">{es ? "capacitaciones aprobadas" : "trainings passed"}</p>
               <ul>
-                {SECTIONS.map((s) => {
+                {SECTIONS.map((s, si) => {
                   const items = trainings.filter((t) => t.category === s.key);
                   const n = items.filter((t) => t.passed).length;
                   return (
-                    <li key={s.key} className="border-t border-[#e4e2df] py-4">
+                    <li key={s.key} style={{ "--i": si + 2 } as React.CSSProperties} className="rise border-t border-[#e4e2df] py-4">
                       <p className="flex justify-between text-[19px] font-medium"><span>{s.name[lang]}</span><span>{n} {es ? "de" : "of"} {items.length}</span></p>
-                      <div className="mt-2.5 h-[5px] bg-[#eceae7]"><div className="h-full bg-[#d4c304]" style={{ width: `${(100 * n) / items.length}%` }} /></div>
+                      <div className="mt-2.5 h-[5px] bg-[#eceae7]"><div className="fill-grow h-full bg-[#d4c304]" style={{ width: `${(100 * n) / items.length}%`, "--i": si } as React.CSSProperties} /></div>
                     </li>
                   );
                 })}
               </ul>
-              <Link href="/leaderboard" className="flex items-center justify-between border-y border-[#e4e2df] py-5 text-[21px] font-medium tracking-[-0.01em]">
+              <Link href="/leaderboard" className="press flex items-center justify-between border-y border-[#e4e2df] py-5 text-[21px] font-medium tracking-[-0.01em]">
                 {es ? "Tabla de líderes" : "Crew leaderboard"} <Arrow />
               </Link>
             </>
