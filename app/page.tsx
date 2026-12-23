@@ -48,7 +48,7 @@ export default function Home() {
       <main className="mx-auto max-w-xl px-6 pb-16">
         {SECTIONS.map((s) => (
           <section key={s.key}>
-            <h2 className="pt-9 pb-2 text-[15px] font-medium text-[#6b6763]">{s.name[lang]}</h2>
+            <h2 className="mt-10 mb-3 border-l-[6px] border-[#d4c304] pl-3 text-[24px] leading-tight font-extrabold tracking-[0.04em] text-[#2d2926] uppercase">{s.name[lang]}</h2>
             <ul>
               {s.key === "welcome" && (
                 <li className="border-t border-[#e4e2df]">
