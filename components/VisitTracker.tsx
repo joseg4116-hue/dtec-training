@@ -6,7 +6,7 @@ import { useActivityTracker } from "@/hooks/useActivityTracker";
 export default function VisitTracker() {
   const pathname = usePathname();
   useActivityTracker({
-    enabled: !pathname.startsWith("/admin"),
+    enabled: !/^\/(admin|managers)/.test(pathname),
     sessionKey: "dtec_visit",
     eventType: "login",
   });

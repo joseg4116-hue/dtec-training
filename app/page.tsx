@@ -91,6 +91,9 @@ export default function Home() {
             </ul>
           </section>
         ))}
+        <p className="mt-10 border-t border-[#e4e2df] pt-4">
+          <Link href="/managers" className="inline-block py-2 text-[15px] font-medium text-[#6b6763]">{es ? "Para gerentes" : "For managers"}</Link>
+        </p>
       </main>
     </div>
   );

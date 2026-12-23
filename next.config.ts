@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The encrypted onboarding forms are read from disk at run time.
+  outputFileTracingIncludes: { "/api/managers/docs/*": ["./data/onboarding-docs/*.bin"] },
   // Vercel preview builds have no database keys: read results through the live app instead.
   async rewrites() {
     if (process.env.VERCEL_ENV !== "preview") return [];
