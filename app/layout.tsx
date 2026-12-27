@@ -8,6 +8,7 @@ const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "DTEC",
+  appleWebApp: { title: "DTEC" },
   description: "Training and tools for DTEC crews",
 };
 
