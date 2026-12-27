@@ -134,7 +134,7 @@ body {
   --btn: #2d2926; --btn-ink: #fff; --btn-press: #000;
   color-scheme: light;
 }
-.bg-band { --paper: #2d2926; --ink: #fff; --muted: #b5b0aa; }
+.bg-band { --paper: #2d2926; --ink: #fff; --muted: #b5b0aa; --tint: #45403b; }
 .bg-accent, .bg-band { color: var(--ink); }
 /* Dark opening block: contour lines like a grading plan. Yellow is kept for the one main button. */
 .hero {

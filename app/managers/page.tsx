@@ -10,7 +10,7 @@ export default function ManagersPage() {
   return <Gate><Home /></Gate>;
 }
 
-const input = "w-full rounded-none bg-paper px-4 py-3.5 text-lg outline-none focus:ring-2 focus:ring-ink";
+const input = "on-light w-full rounded-none bg-paper px-4 py-3.5 text-lg text-ink outline-none focus:ring-3 focus:ring-accent";
 
 function Home() {
   const { me, call } = useManager();
@@ -44,7 +44,7 @@ function Home() {
 
   return (
     <>
-      <div className="bg-accent">
+      <div className="hero bg-band">
         <div className="mx-auto max-w-xl px-6 pt-7 pb-6">
           <h1 className="text-[44px] leading-none font-semibold tracking-[-0.025em]">New hires</h1>
           {adding ? (
@@ -65,11 +65,11 @@ function Home() {
       </div>
       <main className="mx-auto max-w-xl px-6 pb-16">
         {error && <p role="alert" className="mt-6 font-medium text-bad">{error}</p>}
-        <h2 className="pt-9 pb-2 text-[15px] font-medium text-muted">In progress</h2>
+        <h2 className="pt-10 pb-4 text-[26px] leading-none font-semibold tracking-[-0.02em]">In progress</h2>
         {hires && !active.length && <p className="border-t border-line py-5">No one right now. Add a new hire to start.</p>}
         <ul>{active.map((h) => <Row key={h.id} h={h} />)}</ul>
         {finished.length > 0 && <>
-          <h2 className="pt-9 pb-2 text-[15px] font-medium text-muted">Finished</h2>
+          <h2 className="pt-10 pb-4 text-[26px] leading-none font-semibold tracking-[-0.02em]">Finished</h2>
           <ul>{finished.map((h) => <Row key={h.id} h={h} />)}</ul>
         </>}
       </main>
@@ -85,7 +85,7 @@ function Row({ h }: { h: Hire }) {
     <li className="border-t border-line">
       <Link href={`/managers/${h.id}`} className="block py-4">
         <span className="flex items-baseline justify-between gap-4">
-          <span className="text-[21px] leading-tight font-medium tracking-[-0.01em]">{h.info.name}</span>
+          <span className="text-[19px] leading-tight font-medium tracking-[-0.01em]">{h.info.name}</span>
           <span className="shrink-0 text-[15px] text-muted">{done} of {total}</span>
         </span>
         <span className="mt-1 block text-[15px] text-muted">

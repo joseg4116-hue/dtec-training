@@ -54,7 +54,7 @@ function PrintDocs() {
 
   return (
     <>
-      <div className="bg-accent">
+      <div className="hero bg-band">
         <div className="mx-auto max-w-xl px-6 pt-7 pb-6">
           <h1 className="text-[40px] leading-none font-semibold tracking-[-0.025em]">Print the documents</h1>
           <p className="mt-3 mb-6">{list.length} {list.length === 1 ? "document" : "documents"}, {pages} pages. Uncheck what you don’t need.</p>
@@ -85,7 +85,7 @@ function PrintDocs() {
           <label className="mt-5 flex items-center gap-3 font-medium"><Check on={duplex} onChange={() => { setDuplex(!duplex); setPdf(""); }} /> Printing on both sides: start each document on a new sheet</label>
           {DOC_GROUPS.map((g) => (
             <section key={g}>
-              <h2 className="pt-8 pb-2 text-[15px] font-medium text-muted">{g}</h2>
+              <h2 className="pt-10 pb-4 text-[26px] leading-none font-semibold tracking-[-0.02em]">{g}</h2>
               <ul>{DOCS.filter((d) => d.group === g).map((d) => <Line key={d.id} d={d} on={picked.has(d.id)} toggle={() => toggle(d.id)} />)}</ul>
             </section>
           ))}

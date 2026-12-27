@@ -70,20 +70,20 @@ function HireView() {
 
   return (
     <>
-      <div className="bg-accent print:hidden">
+      <div className="hero bg-band print:hidden">
         <div className="mx-auto max-w-xl px-6 pt-7 pb-6">
           <h1 className="text-[40px] leading-none font-semibold tracking-[-0.025em] break-words">{hire.info.name}</h1>
           <p className="mt-2 font-medium">{done} of {total} done{hire.info.position && ` · ${hire.info.position}`}</p>
-          <div className="mt-4 h-2 bg-paper/60"><div className="h-full bg-ink transition-[width]" style={{ width: `${(done / total) * 100}%` }} /></div>
+          <div className="mt-4 h-2 bg-ink/20"><div className="h-full bg-accent transition-[width]" style={{ width: `${(done / total) * 100}%` }} /></div>
           {dates ? (
             <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-[15px]">
               {[["Starts", dates.day1], ["7 day check-in", dates.day7], ["30 day check-in", dates.day30], ["Benefits start", dates.coverage]].map(([k, d]) => (
-                <div key={k as string}><dt>{k as string}</dt><dd className="font-semibold">{fmtDay(d as Date)}</dd></div>
+                <div key={k as string}><dt className="text-muted">{k as string}</dt><dd className="font-semibold">{fmtDay(d as Date)}</dd></div>
               ))}
             </dl>
           ) : (
             <label className="mt-5 block font-medium">Start date
-              <input type="date" onChange={(e) => e.target.value && setInfo("start", e.target.value)} className="mt-1 block w-full rounded-none bg-paper px-4 py-3 text-lg outline-none focus:ring-2 focus:ring-ink" />
+              <input type="date" onChange={(e) => e.target.value && setInfo("start", e.target.value)} className="mt-1 on-light block w-full rounded-none bg-paper px-4 py-3 text-lg text-ink outline-none focus:ring-3 focus:ring-accent" />
             </label>
           )}
         </div>
@@ -145,7 +145,7 @@ function Steps({ hire, next, setItem }: { hire: Hire; next?: Step; setItem: SetI
       {!next && <p className="pt-9 text-[26px] leading-tight font-semibold">Everything is done.</p>}
       {PARTS.map((part) => (
         <section key={part}>
-          <h2 className="pt-9 pb-2 text-[15px] font-medium text-muted">{part}</h2>
+          <h2 className="pt-10 pb-4 text-[26px] leading-none font-semibold tracking-[-0.02em]">{part}</h2>
           <ol>
             {STEPS.filter((s) => s.part === part).map((s) => {
               const left = openItems(hire, s).length, isOpen = current === s.id, n = STEPS.indexOf(s) + 1;
@@ -155,7 +155,7 @@ function Steps({ hire, next, setItem }: { hire: Hire; next?: Step; setItem: SetI
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? "none" : s.id)}
                     className={`flex min-h-[62px] w-full items-center gap-4 py-3 text-left ${!left && !isOpen ? "text-muted" : ""}`}>
                     <span className={`grid h-8 w-8 shrink-0 place-items-center text-[15px] font-semibold ${!left ? "bg-tint" : next?.id === s.id ? "bg-accent" : "shadow-[inset_0_0_0_1.5px_var(--ink)]"}`}>{n}</span>
-                    <span className="flex-1 text-[21px] leading-tight font-medium tracking-[-0.01em]">{s.title}</span>
+                    <span className="flex-1 text-[19px] leading-tight font-medium tracking-[-0.01em]">{s.title}</span>
                     <span className={`shrink-0 ${quiet}`}>{!needed ? "Not needed" : !left ? "Done" : next?.id === s.id ? "Next" : `${left} left`}</span>
                   </button>
                   {isOpen && (
@@ -210,7 +210,7 @@ function Field({ label, value, type, onSave }: { label: string; value: string; t
 
 function Checklist({ hire, setItem, setInfo }: { hire: Hire; setItem: SetItem; setInfo: (k: InfoKey, v: string) => void }) {
   const [notes, setNotes] = useState<string | null>(null);
-  const head = "mt-9 bg-ink px-4 py-2.5 text-lg font-semibold text-paper print:mt-3 print:border print:border-black print:bg-white print:py-0.5 print:text-sm print:text-black";
+  const head = "pt-10 pb-4 text-[26px] leading-none font-semibold tracking-[-0.02em] print:mt-3 print:border print:border-black print:px-4 print:py-0.5 print:text-sm print:leading-normal print:tracking-normal";
   return (
     <div className="print:text-[12px] print:leading-tight">
       <h2 className="hidden text-center text-xl font-semibold print:block">New Hire Checklist</h2>
