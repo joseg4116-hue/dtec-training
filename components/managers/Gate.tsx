@@ -10,7 +10,7 @@ export const useManager = () => useContext(ManagerCtx)!;
 const field = "on-light w-full rounded-none bg-paper px-5 py-4 text-lg text-ink outline-none focus:ring-3 focus:ring-accent";
 
 /** Shows the sign-in until the manager is in, then the page. */
-export default function Gate({ back, children }: { back?: { href: string; label: string }; children: React.ReactNode }) {
+export default function Gate({ back, fill = false, children }: { back?: { href: string; label: string }; fill?: boolean; children: React.ReactNode }) {
   const [state, setState] = useState<"loading" | "out" | "in">("loading");
   const [me, setMe] = useState("");
   const [password, setPassword] = useState("");
@@ -46,7 +46,7 @@ export default function Gate({ back, children }: { back?: { href: string; label:
   };
 
   return (
-    <div className="crew-ui">
+    <div className={`crew-ui ${fill ? "flex h-dvh flex-col" : ""}`}>
       <div className="print:hidden">
         <TopBar left={<BackLink href={back?.href ?? "/"}>{back?.label ?? "Home"}</BackLink>}
           right={state === "in" ? <button type="button" onClick={signOut} className="-mr-2 px-2 py-3">Sign out</button> : null} />
@@ -56,8 +56,8 @@ export default function Gate({ back, children }: { back?: { href: string; label:
       ) : (
         <div className="hero bg-band">
           <form onSubmit={signIn} className="mx-auto max-w-xl px-6 pt-7 pb-8">
-            <h1 className="text-[34px] leading-[1.08] font-semibold tracking-[-0.02em]">New hire onboarding</h1>
-            <p className="mt-2 mb-6">For managers. Use the same password as the training results page.</p>
+            <h1 className="text-[34px] leading-[1.08] font-semibold tracking-[-0.02em]">Managers</h1>
+            <p className="mt-2 mb-6">Use the same password as the training results page.</p>
             <label htmlFor="m-name" className="mb-1 block font-medium">Your name</label>
             <input id="m-name" required autoComplete="name" value={me} onChange={(e) => setMe(e.target.value)} className={field} />
             <label htmlFor="m-pass" className="mt-4 mb-1 block font-medium">Password</label>

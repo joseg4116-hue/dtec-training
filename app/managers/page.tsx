@@ -65,6 +65,13 @@ function Home() {
       </div>
       <main className="mx-auto max-w-xl px-6 pb-16">
         {error && <p role="alert" className="mt-6 font-medium text-bad">{error}</p>}
+        <Link href="/managers/safety" className="press flex items-center justify-between gap-4 border-b border-line py-6">
+          <span>
+            <span className="block text-[26px] leading-none font-semibold tracking-[-0.02em]">Safety Hub</span>
+            <span className="mt-1.5 block text-[15px] text-muted">Friday safety meetings</span>
+          </span>
+          <Arrow />
+        </Link>
         <h2 className="pt-10 pb-4 text-[26px] leading-none font-semibold tracking-[-0.02em]">In progress</h2>
         {hires && !active.length && <p className="border-t border-line py-5">No one right now. Add a new hire to start.</p>}
         <ul>{active.map((h) => <Row key={h.id} h={h} />)}</ul>

@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
     if (process.env.VERCEL_ENV !== "preview") return crewApps;
     const live = "https://dtec-training.vercel.app";
     return {
-      beforeFiles: ["/api/results", "/api/leaderboard"].map((source) => ({ source, destination: live + source })),
+      beforeFiles: ["/api/results", "/api/leaderboard", "/api/managers/:path*"].map((source) => ({ source, destination: live + source })),
       afterFiles: crewApps,
       fallback: [],
     };
