@@ -8,18 +8,17 @@ import { APPS } from "@/lib/apps";
 import { listTrainings } from "@/lib/trainings";
 import { useCrew } from "@/lib/useCrew";
 
-const LOOKS = ["bg-paper", "bg-accent"];
-
 export default function Home() {
   const { lang, setLang, passed, ready } = useCrew();
   const es = lang === "es";
   const next = ready ? listTrainings(lang, passed).find((t) => !t.passed) : undefined;
 
   return (
-    <div className="crew-ui">
+    <div className="crew-ui hero hero-live bg-band">
+      <Terrain />
       <TopBar left={null} right={<LangButton lang={lang} setLang={setLang} />} />
       <FocusArea>
-        <Panel main look="hero hero-live bg-band" height="min-h-[70vh]" behind={<Terrain />} title={es ? "Capacitación" : "Training"}
+        <Panel main look="" height="min-h-[70vh]" title={es ? "Capacitación" : "Training"}
           actions={<>
             {next && <a href={next.lesson} className={btnDark}>{es ? "Empezar lección" : "Start lesson"} <Arrow /></a>}
             <Link href="/training" className={btnLine}>{es ? "Ver todas" : "All trainings"} <Arrow /></Link>
@@ -28,15 +27,15 @@ export default function Home() {
             {!ready ? "" : next ? `${es ? "Sigue" : "Up next"}: ${next.name}` : es ? "Todo listo" : "All done"}
           </p>
         </Panel>
-        {APPS.map((a, i) => (
-          <Panel key={a.id} look={LOOKS[i % LOOKS.length]} height="min-h-[56vh]" title={a.name[lang]}
+        {APPS.map((a) => (
+          <Panel key={a.id} look="border-t border-white/20" height="min-h-[56vh]" title={a.name[lang]}
             actions={<Link href={`/apps/${a.id}`} className={btnDark}>{es ? "Abrir" : "Open"} {a.name[lang]} <Arrow /></Link>}>
             <p className="-mt-4 mb-8 text-lg">{a.about[lang]}</p>
             <AppArt id={a.id} />
           </Panel>
         ))}
       </FocusArea>
-      <footer className="bg-band">
+      <footer className="border-t border-white/20">
         <div className="mx-auto max-w-xl px-6 pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+18px)]">
           <Link href="/managers" className="inline-flex items-center gap-3 py-2.5 font-medium">{es ? "Para gerentes" : "For managers"} <Arrow /></Link>
         </div>

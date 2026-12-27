@@ -72,13 +72,12 @@ export default function FocusArea({ children, className, off = false, as: Tag = 
 }
 
 /** A full-width block of color: large title, content, and its buttons at the bottom. */
-export function Panel({ look, title, above, height = "min-h-[66vh]", main = false, behind, actions, children }: {
-  look: string; title: string; above?: React.ReactNode; height?: string; main?: boolean; behind?: React.ReactNode; actions: React.ReactNode; children?: React.ReactNode;
+export function Panel({ look, title, above, height = "min-h-[66vh]", main = false, actions, children }: {
+  look: string; title: string; above?: React.ReactNode; height?: string; main?: boolean; actions: React.ReactNode; children?: React.ReactNode;
 }) {
   const Title = main ? "h1" : "h2";
   return (
     <section data-focus className={`panel ${look}`}>
-      {behind}
       <div className={`mx-auto flex w-full max-w-xl flex-col px-6 py-8 ${height}`}>
         {above && <div className="text-muted">{above}</div>}
         <Title className={`focus-title leading-none font-semibold tracking-[-0.03em] ${main ? "text-[64px] max-[359px]:text-[46px]" : "text-[44px]"}`}>{title}</Title>
