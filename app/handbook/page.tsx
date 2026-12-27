@@ -1,4 +1,5 @@
 "use client";
+import FocusArea from "@/components/Focus";
 import { handbookDocs, HandbookSection } from "@/data/handbook";
 import { handbookCategories } from "@/data/handbookCategories";
 import { BackLink, LangButton, TopBar } from "@/components/CrewUI";
@@ -103,7 +104,7 @@ export default function HandbookPage() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-xl px-6 pt-3 pb-16">
+      <FocusArea off={searching} className="mx-auto max-w-xl px-6 pt-3 pb-16">
         {groupedCategories.map((cat) => (
           <CategorySection
             key={cat.id}
@@ -127,7 +128,7 @@ export default function HandbookPage() {
             onToggle={() => setDisclaimerOpen((v) => !v)}
           />
         )}
-      </main>
+      </FocusArea>
     </div>
   );
 }

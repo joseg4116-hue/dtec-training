@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Arrow, BackLink, CountUp, EmailForm, LangButton, TopBar } from "@/components/CrewUI";
+import FocusArea from "@/components/Focus";
 import { listTrainings, SECTIONS } from "@/lib/trainings";
 import { useCrew } from "@/lib/useCrew";
 
@@ -23,7 +24,7 @@ export default function ProgressPage() {
           </div>
         </div>
       ) : (
-        <main className="mx-auto max-w-xl px-6 pb-16" aria-busy={!ready}>
+        <FocusArea className="mx-auto max-w-xl px-6 pb-16">
           <h1 className="sr-only">{es ? "Mi progreso" : "My progress"}</h1>
           {ready && failed && (
             <div className="py-12">
@@ -42,9 +43,11 @@ export default function ProgressPage() {
                   const items = trainings.filter((t) => t.category === s.key);
                   const n = items.filter((t) => t.passed).length;
                   return (
-                    <li key={s.key} style={{ "--i": si + 2 } as React.CSSProperties} className="rise border-t border-line py-4">
+                    <li key={s.key} data-focus style={{ "--i": si + 2 } as React.CSSProperties} className="rise border-t border-line py-4">
+                      <div className="focus-row">
                       <p className="flex justify-between text-[19px] font-medium"><span>{s.name[lang]}</span><span>{n} {es ? "de" : "of"} {items.length}</span></p>
                       <div className="mt-2.5 h-[5px] bg-track"><div className="fill-grow h-full bg-accent" style={{ width: `${(100 * n) / items.length}%`, "--i": si } as React.CSSProperties} /></div>
+                      </div>
                     </li>
                   );
                 })}
@@ -60,7 +63,7 @@ export default function ProgressPage() {
               <button type="button" onClick={() => setEditing(true)} className="py-2 font-medium text-ink underline underline-offset-4">{es ? "Cambiar correo" : "Change email"}</button>
             </p>
           )}
-        </main>
+        </FocusArea>
       )}
     </div>
   );

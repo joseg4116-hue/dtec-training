@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Arrow, BackLink, btnDark, buzz, EmailForm, LangButton, rowText, ThemeSwitch, TopBar } from "@/components/CrewUI";
+import FocusArea from "@/components/Focus";
 import { listTrainings, SECTIONS } from "@/lib/trainings";
 import { useCrew } from "@/lib/useCrew";
 
@@ -45,8 +46,9 @@ export default function Home() {
       <TopBar right={<LangButton lang={lang} setLang={setLang} />}
         left={<BackLink href="/">{es ? "Inicio" : "Home"}</BackLink>} />
 
-      <div className="hero bg-band">
-        <div className="mx-auto flex min-h-[296px] max-w-xl flex-col justify-between px-6 pt-7 pb-6" aria-busy={!ready}>
+      <FocusArea className="flex-1">
+      <div data-focus className="hero bg-band">
+        <div className="focus-body mx-auto flex min-h-[296px] max-w-xl flex-col justify-between px-6 pt-7 pb-6" aria-busy={!ready}>
           {!ready ? null : !email && !skipped ? (
             <EmailForm lang={lang} onSave={setEmail} onSkip={() => { localStorage.setItem(SKIP_KEY, "1"); setSkipped(true); }} />
           ) : next ? (
@@ -73,29 +75,29 @@ export default function Home() {
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-xl flex-1 px-6 pt-4 pb-12">
-        <Link href="/leaderboard" className="press flex min-h-[92px] items-center justify-between gap-4 border-b border-line py-4">
+      <div className="mx-auto w-full max-w-xl px-6 pt-4 pb-12">
+        <div data-focus className="border-b border-line"><Link href="/leaderboard" className="press flex min-h-[92px] items-center justify-between gap-4 py-4">
           <span>
-            <span className="block text-[26px] leading-none font-semibold tracking-[-0.02em]">{es ? "Tabla de líderes" : "Leaderboard"}</span>
-            <span className="mt-1.5 block text-[15px] text-muted">
+            <span className="focus-title block text-[30px] leading-none font-semibold tracking-[-0.02em]">{es ? "Tabla de líderes" : "Leaderboard"}</span>
+            <span className="focus-dim mt-1.5 block text-[15px] text-muted">
               {leader ? (es ? `${leader} va primero en ${month}` : `${leader} leads ${month}`) : es ? "Mira cómo va el equipo" : "See how the crew is doing"}
             </span>
           </span>
           <Arrow />
-        </Link>
+        </Link></div>
         {SECTIONS.map((s) => {
           const shows = shown.includes(s.key);
           return (
-          <section key={s.key} className="border-b border-line last:border-0">
+          <section key={s.key} data-focus className="border-b border-line last:border-0">
             <h2>
               <button type="button" aria-expanded={shows} aria-controls={`section-${s.key}`} onClick={() => toggleSection(s.key)}
                 className="press flex min-h-[80px] w-full items-center justify-between gap-4 text-left text-[30px] leading-none font-semibold tracking-[-0.02em]">
-                {s.name[lang]}
+                <span className="focus-title">{s.name[lang]}</span>
                 <span aria-hidden="true" className="plus relative -mr-1 h-7 w-7 shrink-0" />
               </button>
             </h2>
             <div id={`section-${s.key}`} className={`accordion ${shows ? "accordion-open" : ""}`} inert={!shows}><div>
-            <ul className="pb-5">
+            <ul className="focus-dim pb-5">
               {s.key === "welcome" && (
                 <li className="rise border-t border-line">
                   <a href={`/modules/orientation-${lang}/lesson`} className={row}>
@@ -142,7 +144,8 @@ export default function Home() {
           </section>
           );
         })}
-      </main>
+      </div>
+      </FocusArea>
 
       <footer className="bg-band">
         <div className="mx-auto max-w-xl px-6 pt-3 pb-[calc(env(safe-area-inset-bottom,0px)+20px)]">

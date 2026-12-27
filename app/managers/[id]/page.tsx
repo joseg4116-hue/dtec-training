@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Arrow, btnDark, btnLine } from "@/components/CrewUI";
+import FocusArea from "@/components/Focus";
 import Gate, { useManager } from "@/components/managers/Gate";
 import {
   DOCS, fmtDay, Hire, INFO_FIELDS, InfoKey, isDone, isNeeded, ITEMS, ItemState, keyDates, LOGINS, nextStep, openItems,
@@ -141,7 +142,7 @@ function Steps({ hire, next, setItem }: { hire: Hire; next?: Step; setItem: SetI
   const current = open ?? next?.id ?? "";
   const dates = keyDates(hire.info.start);
   return (
-    <>
+    <FocusArea as="div">
       {!next && <p className="pt-9 text-[26px] leading-tight font-semibold">Everything is done.</p>}
       {PARTS.map((part) => (
         <section key={part}>
@@ -151,15 +152,15 @@ function Steps({ hire, next, setItem }: { hire: Hire; next?: Step; setItem: SetI
               const left = openItems(hire, s).length, isOpen = current === s.id, n = STEPS.indexOf(s) + 1;
               const needed = s.items.filter((k) => isNeeded(hire, k)).length;
               return (
-                <li key={s.id} className={isOpen ? "border-t-2 border-ink" : "border-t border-line"}>
+                <li key={s.id} data-focus className={isOpen ? "border-t-2 border-ink" : "border-t border-line"}>
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? "none" : s.id)}
-                    className={`flex min-h-[62px] w-full items-center gap-4 py-3 text-left ${!left && !isOpen ? "text-muted" : ""}`}>
+                    className={`flex min-h-[62px] w-full items-center gap-4 py-3 text-left focus-row ${!left && !isOpen ? "text-muted" : ""}`}>
                     <span className={`grid h-8 w-8 shrink-0 place-items-center text-[15px] font-semibold ${!left ? "bg-tint" : next?.id === s.id ? "bg-accent" : "shadow-[inset_0_0_0_1.5px_var(--ink)]"}`}>{n}</span>
                     <span className="flex-1 text-[19px] leading-tight font-medium tracking-[-0.01em]">{s.title}</span>
                     <span className={`shrink-0 ${quiet}`}>{!needed ? "Not needed" : !left ? "Done" : next?.id === s.id ? "Next" : `${left} left`}</span>
                   </button>
                   {isOpen && (
-                    <div className="pb-6">
+                    <div className="focus-dim pb-6">
                       {s.due && dates && <p className="mb-2 font-semibold">{fmtDay(dates[s.due])}</p>}
                       {s.notes?.map((t) => <p key={t} className="mb-1.5">{t}</p>)}
                       <ul className="mt-3 -ml-2">
@@ -193,7 +194,7 @@ function Steps({ hire, next, setItem }: { hire: Hire; next?: Step; setItem: SetI
           </ol>
         </section>
       ))}
-    </>
+    </FocusArea>
   );
 }
 

@@ -58,7 +58,7 @@ export default function Gate({ back, fill = false, children }: { back?: { href: 
         <div className="hero bg-band">
           <form onSubmit={signIn} className="mx-auto max-w-xl px-6 pt-7 pb-8">
             <h1 className="text-[34px] leading-[1.08] font-semibold tracking-[-0.02em]">Managers</h1>
-            <p className="mt-2 mb-6">Use the same password as the training results page.</p>
+            <p className="mt-2 mb-6">One password opens results, new hires and Safety Hub.</p>
             <label htmlFor="m-name" className="mb-1 block font-medium">Your name</label>
             <input id="m-name" required autoComplete="name" value={me} onChange={(e) => setMe(e.target.value)} className={field} />
             <label htmlFor="m-pass" className="mt-4 mb-1 block font-medium">Password</label>

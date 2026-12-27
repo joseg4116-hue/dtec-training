@@ -24,10 +24,10 @@ export function DisclaimerNotice({
 }) {
   const t = LABELS[lang];
   return (
-    <section className={open ? "border-y-2 border-ink pb-6" : "border-y border-line"}>
-      <button type="button" aria-expanded={open} onClick={onToggle} className={rowText}>{t.toggle}</button>
+    <section data-focus className={open ? "border-y-2 border-ink pb-6" : "border-y border-line"}>
+      <button type="button" aria-expanded={open} onClick={onToggle} className={rowText}><span className="focus-title">{t.toggle}</span></button>
       {open && (
-        <div className="space-y-7 leading-[1.55]">
+        <div className="focus-dim space-y-7 leading-[1.55]">
           <div>
             <p>{disclaimer}</p>
             <p className="mt-3 text-[15px] text-muted">{t.revised} {revised}</p>

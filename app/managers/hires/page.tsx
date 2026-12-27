@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Arrow, btnDark, btnLine } from "@/components/CrewUI";
+import FocusArea from "@/components/Focus";
 import Gate, { useManager } from "@/components/managers/Gate";
 import { fmtDay, Hire, keyDates, nextStep, progress } from "@/data/onboarding";
 
@@ -64,7 +65,7 @@ function Home() {
           )}
         </div>
       </div>
-      <main className="mx-auto max-w-xl px-6 pb-16">
+      <FocusArea className="mx-auto max-w-xl px-6 pb-16">
         {error && <p role="alert" className="mt-6 font-medium text-bad">{error}</p>}
         <h2 className="pt-10 pb-4 text-[26px] leading-none font-semibold tracking-[-0.02em]">In progress</h2>
         {hires && !active.length && <p className="border-t border-line py-5">No one right now. Add a new hire to start.</p>}
@@ -73,7 +74,7 @@ function Home() {
           <h2 className="pt-10 pb-4 text-[26px] leading-none font-semibold tracking-[-0.02em]">Finished</h2>
           <ul>{finished.map((h) => <Row key={h.id} h={h} />)}</ul>
         </>}
-      </main>
+      </FocusArea>
     </>
   );
 }
@@ -83,8 +84,8 @@ function Row({ h }: { h: Hire }) {
   const next = nextStep(h);
   const start = keyDates(h.info.start)?.day1;
   return (
-    <li className="border-t border-line">
-      <Link href={`/managers/${h.id}`} className="block py-4">
+    <li data-focus className="border-t border-line">
+      <Link href={`/managers/${h.id}`} className="focus-row block py-4">
         <span className="flex items-baseline justify-between gap-4">
           <span className="text-[19px] leading-tight font-medium tracking-[-0.01em]">{h.info.name}</span>
           <span className="shrink-0 text-[15px] text-muted">{done} of {total}</span>

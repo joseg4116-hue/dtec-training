@@ -258,7 +258,7 @@ export default function QuizPage() {
             const isWrong = revealed && selected === i && !isCorrect;
             const look = revealed && isCorrect ? "answer-pop bg-good-bg shadow-[inset_0_0_0_2px_var(--good)]"
               : isWrong ? "answer-shake bg-bad-bg shadow-[inset_0_0_0_2px_var(--bad)]"
-              : revealed ? "text-muted shadow-[inset_0_0_0_1px_var(--line)]"
+              : revealed ? "answer-back text-muted shadow-[inset_0_0_0_1px_var(--line)]"
               : "shadow-[inset_0_0_0_1.5px_var(--faint)] active:bg-tint";
             return (
               <button key={i} type="button" onClick={() => handleSelect(i)} disabled={revealed}
