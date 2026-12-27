@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { Arrow, BackLink, TopBar } from "@/components/CrewUI";
+import { rememberSignIn } from "@/components/managers/session";
 
 const NAME_KEY = "dtec_manager_name";
 type Ctx = { me: string; signOut: () => void; call: <T>(url: string, init?: RequestInit) => Promise<T> };
@@ -30,7 +31,7 @@ export default function Gate({ back, fill = false, children }: { back?: { href: 
     return json;
   }, []);
 
-  const signOut = useCallback(() => { fetch("/api/managers/login", { method: "DELETE" }).finally(() => { setPassword(""); setState("out"); }); }, []);
+  const signOut = useCallback(() => { rememberSignIn(""); fetch("/api/managers/login", { method: "DELETE" }).finally(() => { setPassword(""); setState("out"); }); }, []);
 
   const signIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +42,7 @@ export default function Gate({ back, fill = false, children }: { back?: { href: 
       if (!res.ok) { setError(json.error ?? "Something went wrong. Try again."); return; }
       const name = me.trim();
       localStorage.setItem(NAME_KEY, name);
-      setMe(name); setPassword(""); setState("in");
+      rememberSignIn(password); setMe(name); setPassword(""); setState("in");
     } catch { setError("No connection. Try again."); } finally { setBusy(false); }
   };
 

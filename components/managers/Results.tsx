@@ -1,10 +1,12 @@
 "use client";
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import {
   CheckCircle, XCircle, RefreshCw, Download, Search, AlertTriangle,
   Users, ClipboardList, Activity, BarChart3, ChevronDown, ChevronRight, LogIn, BookOpen, Zap,
 } from "lucide-react";
-import { Arrow, btnDark, CountUp } from "@/components/CrewUI";
+import { CountUp } from "@/components/CrewUI";
+import { useManager } from "@/components/managers/Gate";
+import { resultsKey } from "@/components/managers/session";
 import type { QuizResult, TrainingEvent } from "@/lib/supabase";
 import {
   TRACKED_MODULES, baseId, moduleName, fmtDate, fmtAgo, fmtDuration, downloadCsv,
@@ -77,7 +79,6 @@ function Table({ head, children, empty }: { head: string[]; children: React.Reac
 }
 
 export default function Results() {
-  const [password, setPassword] = useState("");
   const [authed, setAuthed]     = useState(false);
   const [results, setResults]   = useState<QuizResult[]>([]);
   const [events, setEvents]     = useState<TrainingEvent[]>([]);
@@ -94,19 +95,17 @@ export default function Results() {
   const [attentionOnly, setAttentionOnly] = useState(false);
   const [open, setOpen]         = useState<string | null>(null);
 
-  // The manager sign-in opens this page. The password is only asked for if that wasn't enough.
-  const [askPassword, setAskPassword] = useState(false);
-  const key = useRef("signed-in");
+  const { signOut } = useManager();
   const fetchAll = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      const headers = { "x-admin-key": key.current };
+      const headers = { "x-admin-key": resultsKey() };
       const [rRes, eRes] = await Promise.all([
         fetch("/api/results", { headers }),
         fetch("/api/events", { headers }),
       ]);
-      if (rRes.status === 401 || eRes.status === 401) { if (key.current !== "signed-in") setError("Wrong password."); setAskPassword(true); return; }
+      if (rRes.status === 401 || eRes.status === 401) { signOut(); return; }
       if (!rRes.ok) { setError("Something went wrong. Try again."); return; }
       const rJson = await rRes.json();
       const eJson = eRes.ok ? await eRes.json() : { events: [] };
@@ -120,14 +119,9 @@ export default function Results() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [signOut]);
   useEffect(() => { fetchAll(); }, [fetchAll]);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    key.current = password;
-    fetchAll();
-  };
 
   // ── Derived data ──────────────────────────────────────────────────────────
   const rows      = useMemo(() => buildResultRows(results), [results]);
@@ -290,16 +284,8 @@ export default function Results() {
               ))}
             </dl>
           )}
-          {!authed && askPassword && (
-            <form onSubmit={handleLogin} className="mt-6 max-w-xl">
-              <label htmlFor="r-pass" className="mb-1 block font-medium">Password</label>
-              <input id="r-pass" type="password" required autoFocus value={password} onChange={(e) => setPassword(e.target.value)}
-                className="on-light mb-2 w-full rounded-none bg-paper px-5 py-4 text-lg text-ink outline-none focus:ring-3 focus:ring-accent" />
-              <button type="submit" disabled={loading} className={`${btnDark} disabled:opacity-60`}>{loading ? "Loading" : "See the results"} <Arrow /></button>
-            </form>
-          )}
           {error && <p role="alert" className="mt-4 font-medium">{error}</p>}
-          {!authed && !askPassword && !error && <p className="mt-6 text-muted">Loading</p>}
+          {!authed && !error && <p className="mt-6 text-muted">Loading</p>}
         </div>
       </div>
 

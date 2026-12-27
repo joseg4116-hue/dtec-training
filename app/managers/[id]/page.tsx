@@ -10,7 +10,7 @@ import {
 } from "@/data/onboarding";
 
 export default function HirePage() {
-  return <Gate back={{ href: "/managers", label: "New hires" }}><HireView /></Gate>;
+  return <Gate back={{ href: "/managers/hires", label: "New hires" }}><HireView /></Gate>;
 }
 
 type SetItem = (key: string, patch: ItemState) => void;
@@ -59,7 +59,7 @@ function HireView() {
     save({ info: { [key]: value } });
   };
   const remove = async () => {
-    try { await call(url, { method: "DELETE" }); router.push("/managers"); } catch { setError("That didn’t delete. Try again."); }
+    try { await call(url, { method: "DELETE" }); router.push("/managers/hires"); } catch { setError("That didn’t delete. Try again."); }
   };
 
   if (!hire) return <main className="mx-auto max-w-xl px-6 py-10">{error || "Loading"}</main>;

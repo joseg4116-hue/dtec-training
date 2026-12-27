@@ -5,7 +5,7 @@ import Gate from "@/components/managers/Gate";
 import { Doc, DOC_GROUPS, DOCS } from "@/data/onboarding";
 
 export default function PrintPage() {
-  return <Gate back={{ href: "/managers", label: "New hires" }}><PrintDocs /></Gate>;
+  return <Gate back={{ href: "/managers/hires", label: "New hires" }}><PrintDocs /></Gate>;
 }
 
 const forLang = (l: "en" | "es") => new Set<string>(DOCS.filter((d) => !d.lang || d.lang === l).map((d) => d.id));
