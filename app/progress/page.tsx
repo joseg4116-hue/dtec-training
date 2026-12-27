@@ -14,7 +14,7 @@ export default function ProgressPage() {
 
   return (
     <div className="crew-ui">
-      <TopBar left={<BackLink>{es ? "Inicio" : "Home"}</BackLink>} right={<LangButton lang={lang} setLang={setLang} />} />
+      <TopBar left={<BackLink>{es ? "Atrás" : "Back"}</BackLink>} right={<LangButton lang={lang} setLang={setLang} />} />
 
       {ready && (!email || editing) ? (
         <div className="hero bg-band">

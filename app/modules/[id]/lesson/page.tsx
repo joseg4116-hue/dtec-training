@@ -76,7 +76,7 @@ export default function LessonPage() {
 
   if (!module) return (
     <div className="crew-ui">
-      <TopBar left={<BackLink>Home</BackLink>} right={null} />
+      <TopBar left={<BackLink>Back</BackLink>} right={null} />
       <p className="mx-auto max-w-xl px-6 pt-12 text-[28px] font-semibold">Lesson not found.</p>
     </div>
   );
@@ -122,7 +122,7 @@ export default function LessonPage() {
 
   return (
     <div className="crew-ui flex flex-col">
-      <TopBar left={<BackLink>{es ? "Inicio" : "Home"}</BackLink>} right={<span className="tabular-nums">{current + 1} / {total}</span>} />
+      <TopBar left={<BackLink>{es ? "Atrás" : "Back"}</BackLink>} right={<span className="tabular-nums">{current + 1} / {total}</span>} />
 
       {/* Progress: one segment per slide, tap to jump */}
       <div className="mx-auto flex w-full max-w-5xl gap-[3px] px-6">
@@ -156,7 +156,7 @@ export default function LessonPage() {
           <button type="button" onClick={prev} disabled={current === 0} aria-label={es ? "Anterior" : "Back"}
             className={`${btnLine} disabled:opacity-30`}><Arrow back /></button>
           {current === total - 1 && module.info ? (
-            <Link href="/" className="flex items-center justify-between gap-4 bg-accent px-5 py-[17px] text-lg font-medium">
+            <Link href="/training" className="flex items-center justify-between gap-4 bg-accent px-5 py-[17px] text-lg font-medium">
               {es ? "Listo" : "Done"} <Arrow />
             </Link>
           ) : current === total - 1 ? (

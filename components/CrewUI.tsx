@@ -47,7 +47,7 @@ export function TopBar({ left, right }: { left: React.ReactNode; right: React.Re
     <header className="bg-band">
       <div className="mx-auto grid w-full max-w-xl grid-cols-[1fr_auto_1fr] items-center px-6 py-2 text-[15px] font-medium">
       <div>{left}</div>
-      <Link href="/" aria-label="DTEC Training">
+      <Link href="/" aria-label="DTEC">
         <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={121} height={30} priority />
       </Link>
       <div className="justify-self-end">{right}</div>
@@ -86,7 +86,7 @@ export function ThemeSwitch({ lang }: { lang: Lang }) {
   );
 }
 
-export function BackLink({ href = "/", children }: { href?: string; children: React.ReactNode }) {
+export function BackLink({ href = "/training", children }: { href?: string; children: React.ReactNode }) {
   return <Link href={href} className="-ml-1 inline-flex items-center gap-1.5 py-3"><Arrow back /> {children}</Link>;
 }
 

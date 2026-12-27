@@ -73,7 +73,7 @@ export default function QuizPage() {
     retake:     isES ? "Intentar de nuevo" : "Try again",
     backLesson: isES ? "Volver a la lección" : "Back to lesson",
     more:       isES ? "Más capacitaciones" : "More trainings",
-    home:       isES ? "Inicio" : "Home",
+    home:       isES ? "Atrás" : "Back",
     noQuiz:     isES ? "No hay examen disponible." : "No quiz available for this module.",
     right:      isES ? "Correcta" : "Correct",
     wrong:      isES ? "Incorrecta" : "Missed",
@@ -216,7 +216,7 @@ export default function QuizPage() {
             <p className="mt-3 mb-9">{Math.round((score / total) * 100)}%{passed ? "" : `. ${t.needed}`}</p>
             <div className="space-y-2">
               {passed ? (
-                <Link href="/" className={btnDark}>{t.more} <Arrow /></Link>
+                <Link href="/training" className={btnDark}>{t.more} <Arrow /></Link>
               ) : (
                 <>
                   <button type="button" onClick={() => setPhase("ready")} className={btnDark}>{t.retake} <Arrow /></button>

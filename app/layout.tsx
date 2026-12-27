@@ -7,8 +7,8 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "DTEC Training",
-  description: "DTEC Stormwater & Erosion Control Training Platform",
+  title: "DTEC",
+  description: "Training and tools for DTEC crews",
 };
 
 export const viewport: Viewport = { themeColor: "#2d2926" };

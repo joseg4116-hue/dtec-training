@@ -14,7 +14,7 @@ const LABELS = {
     clear: "Clear",
     noResults: (q: string) => `No results for "${q}". Try another word.`,
     resultsCount: (n: number) => `${n} polic${n === 1 ? "y" : "ies"} match`,
-    home: "Home",
+    home: "Back",
   },
   es: {
     heading: "Manual del Empleado",
@@ -22,7 +22,7 @@ const LABELS = {
     clear: "Borrar",
     noResults: (q: string) => `Sin resultados para "${q}". Prueba con otra palabra.`,
     resultsCount: (n: number) => `${n} polític${n === 1 ? "a" : "as"} coincide${n === 1 ? "" : "n"}`,
-    home: "Inicio",
+    home: "Atrás",
   },
 };
 
