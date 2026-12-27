@@ -17,7 +17,7 @@ export default function ProgressPage() {
       <TopBar left={<BackLink>{es ? "Inicio" : "Home"}</BackLink>} right={<LangButton lang={lang} setLang={setLang} />} />
 
       {ready && (!email || editing) ? (
-        <div className="bg-accent">
+        <div className="hero bg-band">
           <div className="mx-auto max-w-xl px-6 pt-7 pb-6">
             <EmailForm lang={lang} onSave={(e) => { setEditing(false); setEmail(e); }} onSkip={editing ? () => setEditing(false) : undefined} />
           </div>

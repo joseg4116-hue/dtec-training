@@ -13,7 +13,7 @@ export function Arrow({ back = false }: { back?: boolean }) {
   );
 }
 
-export const btnDark = "press flex w-full items-center justify-between gap-4 bg-ink px-5 py-[17px] text-lg font-medium text-paper active:bg-press";
+export const btnDark = "press flex w-full items-center justify-between gap-4 bg-btn px-5 py-[17px] text-lg font-medium text-btn-ink active:bg-btn-press";
 export const btnLine = "press flex w-full items-center justify-between gap-4 px-5 py-[17px] text-lg font-medium shadow-[inset_0_0_0_1.5px_var(--ink)] active:bg-tint";
 export const rowText = "press flex min-h-[62px] w-full items-center justify-between gap-4 py-3 text-left text-[21px] leading-tight font-medium tracking-[-0.01em]";
 
@@ -101,8 +101,8 @@ export function EmailForm({ lang, onSave, onSkip }: { lang: Lang; onSave: (email
       <p className="mt-2 mb-6">{es ? "Así guardamos tus capacitaciones." : "It keeps track of your trainings."}</p>
       <input id="crew-email" type="email" required autoComplete="email" inputMode="email" value={draft}
         onChange={(e) => setDraft(e.target.value)} placeholder={es ? "tu@correo.com" : "you@email.com"}
-        className="w-full rounded-none bg-paper px-5 py-4 text-lg text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-ink" />
-      <button type="submit" className="press mt-2 flex w-full items-center justify-between bg-ink px-5 py-[17px] text-lg font-medium text-paper active:bg-press">
+        className="on-light w-full rounded-none bg-paper px-5 py-4 text-lg text-ink outline-none placeholder:text-muted focus:ring-3 focus:ring-accent" />
+      <button type="submit" className="press mt-2 flex w-full items-center justify-between bg-btn px-5 py-[17px] text-lg font-medium text-btn-ink active:bg-btn-press">
         {es ? "Continuar" : "Continue"} <Arrow />
       </button>
       {onSkip && (

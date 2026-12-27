@@ -16,6 +16,9 @@
   --color-track: var(--track);
   --color-tint: var(--tint);
   --color-press: var(--press);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --color-btn-press: var(--btn-press);
   --color-band: #2d2926;
   --color-accent: #d4c304;
   --color-good: var(--good);
@@ -125,17 +128,25 @@ body {
 
 /* Crew colors. Light is the default; data-theme="dark" is set in app/layout.tsx.
    Yellow areas always use the light set and charcoal bands always use the dark set, so text on them stays readable. */
-:root, .bg-accent {
+:root, .bg-accent, .on-light {
   --paper: #fff; --ink: #2d2926; --muted: #6b6763; --faint: #a8a49f; --line: #e4e2df; --track: #eceae7;
   --tint: #f1f0ee; --press: #000; --good: #2d6a2d; --good-bg: #e3f1e2; --bad: #b3261e; --bad-bg: #fbe9e7;
+  --btn: #2d2926; --btn-ink: #fff; --btn-press: #000;
   color-scheme: light;
 }
 .bg-band { --paper: #2d2926; --ink: #fff; --muted: #b5b0aa; }
 .bg-accent, .bg-band { color: var(--ink); }
+/* Dark opening block: contour lines like a grading plan. Yellow is kept for the one main button. */
+.hero {
+  --btn: #d4c304; --btn-ink: #2d2926; --btn-press: #b9aa03;
+  background-image: linear-gradient(#2d2926, transparent 35%), linear-gradient(90deg, #2d2926 0%, rgba(45, 41, 38, 0.35) 60%, transparent), url("/images/contours.svg");
+  background-size: cover; background-position: right center;
+}
 @media screen { /* printed checklists stay black on white */
   :root[data-theme="dark"] {
     --paper: #171513; --ink: #f5f3f0; --muted: #aba6a0; --faint: #79746e; --line: #3b3733; --track: #3b3733;
     --tint: #2a2724; --press: #d6d2cd; --good: #7fcf7f; --good-bg: #1d331e; --bad: #ff8f84; --bad-bg: #40211e;
+    --btn: #f5f3f0; --btn-ink: #171513; --btn-press: #d6d2cd;
     color-scheme: dark;
   }
   :root[data-theme="dark"] body:has(.crew-ui) { background: var(--paper); }
@@ -185,16 +196,11 @@ body {
 @media (hover: hover) { .press:hover .arrow { transform: translateX(4px); } }
 .press:active .arrow { transform: translateX(6px); }
 
-/* Section headers: mustard bar grows in as the header scrolls into view */
-.bar-grow { position: relative; }
-.bar-grow::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: #d4c304;
-  transform-origin: top; animation: barGrow 0.5s var(--ease-out) 0.15s both;
-}
-@keyframes barGrow { from { transform: scaleY(0); } }
-@supports (animation-timeline: view()) {
-  .bar-grow::before { animation: barGrow linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
-}
+/* Section titles: the plus turns into a minus when open */
+.plus::before, .plus::after { content: ""; position: absolute; inset: 0; margin: auto; background: currentColor; transition: transform 0.28s var(--ease-out); }
+.plus::before { width: 16px; height: 2px; }
+.plus::after { width: 2px; height: 16px; }
+[aria-expanded="true"] > .plus::after { transform: scaleY(0); }
 
 /* Progress bars fill from the left */
 .fill-grow { transform-origin: left; animation: fillGrow 0.9s var(--ease-out) both; animation-delay: calc(200ms + var(--i, 0) * 90ms); }

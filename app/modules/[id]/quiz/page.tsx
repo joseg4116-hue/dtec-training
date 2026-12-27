@@ -174,7 +174,7 @@ export default function QuizPage() {
     return (
       <div className="crew-ui">
         {topBar}
-        <div className="bg-accent">
+        <div className="hero bg-band">
           <form className="mx-auto max-w-xl px-6 pt-7 pb-6" onSubmit={(e) => { e.preventDefault(); startSession(); }}>
             <p className="text-[15px] font-medium">{name}</p>
             <h1 className="reveal mt-1 text-[56px] leading-none font-semibold tracking-[-0.025em]">{t.title}</h1>
@@ -184,7 +184,7 @@ export default function QuizPage() {
                 <label htmlFor="quiz-email" className="mb-2 block text-[15px] font-medium">{t.emailLabel}</label>
                 <input id="quiz-email" ref={emailInputRef} type="email" required autoComplete="email" value={emailDraft}
                   onChange={(e) => setEmailDraft(e.target.value)} placeholder={isES ? "tu@correo.com" : "you@email.com"}
-                  className="mb-2 w-full rounded-none bg-paper px-5 py-4 text-lg outline-none placeholder:text-muted focus:ring-2 focus:ring-ink" />
+                  className="on-light mb-2 w-full rounded-none bg-paper px-5 py-4 text-lg text-ink outline-none placeholder:text-muted focus:ring-3 focus:ring-accent" />
               </>
             )}
             <button type="submit" className={btnDark}>{t.startQuiz} <Arrow /></button>
