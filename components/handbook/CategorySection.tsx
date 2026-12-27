@@ -22,10 +22,10 @@ export function CategorySection({
   forceOpenPolicies: boolean;
 }) {
   return (
-    <section className={open ? "border-t-2 border-[#2d2926] pb-4" : "border-t border-[#e4e2df]"}>
+    <section className={open ? "border-t-2 border-ink pb-4" : "border-t border-line"}>
       <button type="button" aria-expanded={open} onClick={onToggleCategory} className={rowText}>
         {label}
-        <span className="shrink-0 text-[15px] font-normal tracking-normal text-[#6b6763]">{sections.length}</span>
+        <span className="shrink-0 text-[15px] font-normal tracking-normal text-muted">{sections.length}</span>
       </button>
       {open && sections.map((s) => (
         <PolicyItem key={s.id} section={s} query={query} open={forceOpenPolicies || !!openPolicies[s.id]} onToggle={() => onTogglePolicy(s.id)} />

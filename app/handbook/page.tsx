@@ -92,14 +92,14 @@ export default function HandbookPage() {
       <TopBar left={<BackLink>{t.home}</BackLink>} right={<LangButton lang={lang} setLang={setLang} />} />
       <h1 className="reveal mx-auto max-w-xl px-6 pt-9 pb-5 text-[44px] leading-none font-semibold tracking-[-0.025em]">{t.heading}</h1>
 
-      <div className="sticky top-0 z-10 bg-white">
+      <div className="sticky top-0 z-10 bg-paper">
         <div className="mx-auto max-w-xl px-6 py-3">
-          <div className="flex shadow-[inset_0_0_0_1.5px_#2d2926] focus-within:shadow-[inset_0_0_0_2.5px_#2d2926]">
+          <div className="flex shadow-[inset_0_0_0_1.5px_var(--ink)] focus-within:shadow-[inset_0_0_0_2.5px_var(--ink)]">
             <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder}
-              className="min-w-0 flex-1 bg-transparent px-5 py-4 text-lg placeholder:text-[#6b6763]" style={{ outline: "none" }} />
+              className="min-w-0 flex-1 bg-transparent px-5 py-4 text-lg placeholder:text-muted" style={{ outline: "none" }} />
             {query && <button type="button" onClick={() => setQuery("")} className="px-5 text-[15px] font-medium">{t.clear}</button>}
           </div>
-          {searching && <p className="pt-2 text-[15px] text-[#6b6763]" role="status">{totalMatches > 0 ? t.resultsCount(totalMatches) : t.noResults(query.trim())}</p>}
+          {searching && <p className="pt-2 text-[15px] text-muted" role="status">{totalMatches > 0 ? t.resultsCount(totalMatches) : t.noResults(query.trim())}</p>}
         </div>
       </div>
 

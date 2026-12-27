@@ -13,8 +13,8 @@ export function Arrow({ back = false }: { back?: boolean }) {
   );
 }
 
-export const btnDark = "press flex w-full items-center justify-between gap-4 bg-[#2d2926] px-5 py-[17px] text-lg font-medium text-white active:bg-black";
-export const btnLine = "press flex w-full items-center justify-between gap-4 px-5 py-[17px] text-lg font-medium shadow-[inset_0_0_0_1.5px_#2d2926] active:bg-[#f1f0ee]";
+export const btnDark = "press flex w-full items-center justify-between gap-4 bg-ink px-5 py-[17px] text-lg font-medium text-paper active:bg-press";
+export const btnLine = "press flex w-full items-center justify-between gap-4 px-5 py-[17px] text-lg font-medium shadow-[inset_0_0_0_1.5px_var(--ink)] active:bg-tint";
 export const rowText = "press flex min-h-[62px] w-full items-center justify-between gap-4 py-3 text-left text-[21px] leading-tight font-medium tracking-[-0.01em]";
 
 /** Light haptic tap on phones that support it (Android). Silent elsewhere. */
@@ -44,12 +44,14 @@ export function CountUp({ to, ms = 900 }: { to: number; ms?: number }) {
 
 export function TopBar({ left, right }: { left: React.ReactNode; right: React.ReactNode }) {
   return (
-    <header className="mx-auto grid w-full max-w-xl grid-cols-[1fr_auto_1fr] items-center px-6 py-2 text-[15px] font-medium">
+    <header className="bg-band">
+      <div className="mx-auto grid w-full max-w-xl grid-cols-[1fr_auto_1fr] items-center px-6 py-2 text-[15px] font-medium">
       <div>{left}</div>
       <Link href="/" aria-label="DTEC Training">
-        <Image src="/images/dtec30-on-light.svg" alt="DTEC 30 Years" width={121} height={30} priority />
+        <Image src="/images/dtec30-compact-on-dark.svg" alt="DTEC 30 Years" width={121} height={30} priority />
       </Link>
       <div className="justify-self-end">{right}</div>
+      </div>
     </header>
   );
 }
@@ -59,6 +61,27 @@ export function LangButton({ lang, setLang }: { lang: Lang; setLang: (l: Lang) =
   return (
     <button type="button" lang={other} onClick={() => setLang(other)} className="-mr-2 px-2 py-3">
       {other === "es" ? "Español" : "English"}
+    </button>
+  );
+}
+
+/** Light/dark switch. The choice is kept on the device and applied before first paint in app/layout.tsx. */
+export function ThemeSwitch({ lang }: { lang: Lang }) {
+  const [dark, setDark] = useState(false);
+  useEffect(() => { setDark(document.documentElement.dataset.theme === "dark"); }, []);
+  function toggle() {
+    const on = !dark;
+    setDark(on);
+    document.documentElement.dataset.theme = on ? "dark" : "light";
+    try { localStorage.setItem("dtec_theme", on ? "dark" : "light"); } catch {}
+    buzz();
+  }
+  return (
+    <button type="button" role="switch" aria-checked={dark} onClick={toggle} className={rowText}>
+      {lang === "es" ? "Modo oscuro" : "Dark mode"}
+      <span aria-hidden="true" className={`flex h-7 w-12 shrink-0 p-1 transition-colors ${dark ? "justify-end bg-accent" : "bg-faint"}`}>
+        <span className={`h-5 w-5 ${dark ? "bg-band" : "bg-paper"}`} />
+      </span>
     </button>
   );
 }
@@ -78,8 +101,8 @@ export function EmailForm({ lang, onSave, onSkip }: { lang: Lang; onSave: (email
       <p className="mt-2 mb-6">{es ? "Así guardamos tus capacitaciones." : "It keeps track of your trainings."}</p>
       <input id="crew-email" type="email" required autoComplete="email" inputMode="email" value={draft}
         onChange={(e) => setDraft(e.target.value)} placeholder={es ? "tu@correo.com" : "you@email.com"}
-        className="w-full rounded-none bg-white px-5 py-4 text-lg text-[#2d2926] outline-none placeholder:text-[#6b6763] focus:ring-2 focus:ring-[#2d2926]" />
-      <button type="submit" className="press mt-2 flex w-full items-center justify-between bg-[#2d2926] px-5 py-[17px] text-lg font-medium text-white active:bg-black">
+        className="w-full rounded-none bg-paper px-5 py-4 text-lg text-ink outline-none placeholder:text-muted focus:ring-2 focus:ring-ink" />
+      <button type="submit" className="press mt-2 flex w-full items-center justify-between bg-ink px-5 py-[17px] text-lg font-medium text-paper active:bg-press">
         {es ? "Continuar" : "Continue"} <Arrow />
       </button>
       {onSkip && (

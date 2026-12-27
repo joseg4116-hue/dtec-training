@@ -54,7 +54,7 @@ function PrintDocs() {
 
   return (
     <>
-      <div className="bg-[#d4c304]">
+      <div className="bg-accent">
         <div className="mx-auto max-w-xl px-6 pt-7 pb-6">
           <h1 className="text-[40px] leading-none font-semibold tracking-[-0.025em]">Print the documents</h1>
           <p className="mt-3 mb-6">{list.length} {list.length === 1 ? "document" : "documents"}, {pages} pages. Uncheck what you don’t need.</p>
@@ -78,14 +78,14 @@ function PrintDocs() {
           <div className="mt-7 flex gap-2 text-center font-medium">
             {([["en", "English"], ["es", "Spanish"]] as const).map(([l, name]) => (
               <button key={l} type="button" aria-pressed={lang === l} onClick={() => { setLang(l); change(forLang(l)); }}
-                className={`flex-1 px-4 py-3 ${lang === l ? "bg-[#2d2926] text-white" : "shadow-[inset_0_0_0_1.5px_#2d2926]"}`}>{name}</button>
+                className={`flex-1 px-4 py-3 ${lang === l ? "bg-ink text-paper" : "shadow-[inset_0_0_0_1.5px_var(--ink)]"}`}>{name}</button>
             ))}
           </div>
-          {lang === "es" && <p className="mt-3 text-[15px] text-[#6b6763]">Only the benefits guide and emergency contact form come in Spanish. The rest is in English.</p>}
+          {lang === "es" && <p className="mt-3 text-[15px] text-muted">Only the benefits guide and emergency contact form come in Spanish. The rest is in English.</p>}
           <label className="mt-5 flex items-center gap-3 font-medium"><Check on={duplex} onChange={() => { setDuplex(!duplex); setPdf(""); }} /> Printing on both sides: start each document on a new sheet</label>
           {DOC_GROUPS.map((g) => (
             <section key={g}>
-              <h2 className="pt-8 pb-2 text-[15px] font-medium text-[#6b6763]">{g}</h2>
+              <h2 className="pt-8 pb-2 text-[15px] font-medium text-muted">{g}</h2>
               <ul>{DOCS.filter((d) => d.group === g).map((d) => <Line key={d.id} d={d} on={picked.has(d.id)} toggle={() => toggle(d.id)} />)}</ul>
             </section>
           ))}
@@ -95,13 +95,13 @@ function PrintDocs() {
   );
 }
 
-const Check = ({ on, onChange }: { on: boolean; onChange: () => void }) => <input type="checkbox" checked={on} onChange={onChange} className="h-6 w-6 shrink-0 accent-[#2d2926]" />;
+const Check = ({ on, onChange }: { on: boolean; onChange: () => void }) => <input type="checkbox" checked={on} onChange={onChange} className="h-6 w-6 shrink-0 accent-ink" />;
 
 function Line({ d, on, toggle }: { d: Doc; on: boolean; toggle: () => void }) {
   return (
-    <li className="flex items-center gap-3 border-t border-[#e4e2df]">
+    <li className="flex items-center gap-3 border-t border-line">
       <label className="flex min-h-[56px] flex-1 items-center gap-3 py-2 text-lg leading-tight font-medium"><Check on={on} onChange={toggle} /> {d.name}</label>
-      <span className="shrink-0 text-[15px] text-[#6b6763]">{d.pages} {d.pages === 1 ? "page" : "pages"}</span>
+      <span className="shrink-0 text-[15px] text-muted">{d.pages} {d.pages === 1 ? "page" : "pages"}</span>
       <a href={`/api/managers/docs/${d.id}`} target="_blank" aria-label={`Open ${d.name}`} className="shrink-0 px-1 py-3 text-[15px] font-medium underline underline-offset-4">Open</a>
     </li>
   );

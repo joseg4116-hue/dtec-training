@@ -8,6 +8,20 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-tint: var(--tint);
+  --color-press: var(--press);
+  --color-band: #2d2926;
+  --color-accent: #d4c304;
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -109,17 +123,35 @@ body {
   }
 }
 
+/* Crew colors. Light is the default; data-theme="dark" is set in app/layout.tsx.
+   Yellow areas always use the light set and charcoal bands always use the dark set, so text on them stays readable. */
+:root, .bg-accent {
+  --paper: #fff; --ink: #2d2926; --muted: #6b6763; --faint: #a8a49f; --line: #e4e2df; --track: #eceae7;
+  --tint: #f1f0ee; --press: #000; --good: #2d6a2d; --good-bg: #e3f1e2; --bad: #b3261e; --bad-bg: #fbe9e7;
+  color-scheme: light;
+}
+.bg-band { --paper: #2d2926; --ink: #fff; --muted: #b5b0aa; }
+.bg-accent, .bg-band { color: var(--ink); }
+@media screen { /* printed checklists stay black on white */
+  :root[data-theme="dark"] {
+    --paper: #171513; --ink: #f5f3f0; --muted: #aba6a0; --faint: #79746e; --line: #3b3733; --track: #3b3733;
+    --tint: #2a2724; --press: #d6d2cd; --good: #7fcf7f; --good-bg: #1d331e; --bad: #ff8f84; --bad-bg: #40211e;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] body:has(.crew-ui) { background: var(--paper); }
+}
+
 /* Minimal look: home and progress screens */
 .crew-ui {
   min-height: 100vh;
-  background: #fff;
-  color: #2d2926;
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-outfit), system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
-.crew-ui :focus-visible { outline: 2px solid #2d2926; outline-offset: 2px; }
+.crew-ui :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* Lesson slide: as wide as the screen allows without pushing the buttons off it */
 .lesson-slide { width: 100%; max-width: 64rem; aspect-ratio: 16 / 9; }

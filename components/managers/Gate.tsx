@@ -7,7 +7,7 @@ type Ctx = { me: string; signOut: () => void; call: <T>(url: string, init?: Requ
 const ManagerCtx = createContext<Ctx | null>(null);
 export const useManager = () => useContext(ManagerCtx)!;
 
-const field = "w-full rounded-none bg-white px-5 py-4 text-lg text-[#2d2926] outline-none focus:ring-2 focus:ring-[#2d2926]";
+const field = "w-full rounded-none bg-paper px-5 py-4 text-lg text-ink outline-none focus:ring-2 focus:ring-ink";
 
 /** Shows the sign-in until the manager is in, then the page. */
 export default function Gate({ back, children }: { back?: { href: string; label: string }; children: React.ReactNode }) {
@@ -51,10 +51,10 @@ export default function Gate({ back, children }: { back?: { href: string; label:
         <TopBar left={<BackLink href={back?.href ?? "/"}>{back?.label ?? "Home"}</BackLink>}
           right={state === "in" ? <button type="button" onClick={signOut} className="-mr-2 px-2 py-3">Sign out</button> : null} />
       </div>
-      {state === "loading" ? <div className="min-h-[296px] bg-[#d4c304]" aria-busy="true" /> : state === "in" ? (
+      {state === "loading" ? <div className="min-h-[296px] bg-accent" aria-busy="true" /> : state === "in" ? (
         <ManagerCtx.Provider value={{ me, signOut, call }}>{children}</ManagerCtx.Provider>
       ) : (
-        <div className="bg-[#d4c304]">
+        <div className="bg-accent">
           <form onSubmit={signIn} className="mx-auto max-w-xl px-6 pt-7 pb-8">
             <h1 className="text-[34px] leading-[1.08] font-semibold tracking-[-0.02em]">New hire onboarding</h1>
             <p className="mt-2 mb-6">For managers. Use the same password as the training results page.</p>
@@ -63,7 +63,7 @@ export default function Gate({ back, children }: { back?: { href: string; label:
             <label htmlFor="m-pass" className="mt-4 mb-1 block font-medium">Password</label>
             <input id="m-pass" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={field} />
             {error && <p role="alert" className="mt-3 font-medium">{error}</p>}
-            <button type="submit" disabled={busy} className="mt-4 flex w-full items-center justify-between bg-[#2d2926] px-5 py-[17px] text-lg font-medium text-white active:bg-black disabled:opacity-60">
+            <button type="submit" disabled={busy} className="mt-4 flex w-full items-center justify-between bg-ink px-5 py-[17px] text-lg font-medium text-paper active:bg-press disabled:opacity-60">
               {busy ? "Signing in" : "Sign in"} <Arrow />
             </button>
           </form>

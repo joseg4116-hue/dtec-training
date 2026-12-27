@@ -10,7 +10,7 @@ export default function ManagersPage() {
   return <Gate><Home /></Gate>;
 }
 
-const input = "w-full rounded-none bg-white px-4 py-3.5 text-lg outline-none focus:ring-2 focus:ring-[#2d2926]";
+const input = "w-full rounded-none bg-paper px-4 py-3.5 text-lg outline-none focus:ring-2 focus:ring-ink";
 
 function Home() {
   const { me, call } = useManager();
@@ -44,7 +44,7 @@ function Home() {
 
   return (
     <>
-      <div className="bg-[#d4c304]">
+      <div className="bg-accent">
         <div className="mx-auto max-w-xl px-6 pt-7 pb-6">
           <h1 className="text-[44px] leading-none font-semibold tracking-[-0.025em]">New hires</h1>
           {adding ? (
@@ -64,12 +64,12 @@ function Home() {
         </div>
       </div>
       <main className="mx-auto max-w-xl px-6 pb-16">
-        {error && <p role="alert" className="mt-6 font-medium text-[#b23a2e]">{error}</p>}
-        <h2 className="pt-9 pb-2 text-[15px] font-medium text-[#6b6763]">In progress</h2>
-        {hires && !active.length && <p className="border-t border-[#e4e2df] py-5">No one right now. Add a new hire to start.</p>}
+        {error && <p role="alert" className="mt-6 font-medium text-bad">{error}</p>}
+        <h2 className="pt-9 pb-2 text-[15px] font-medium text-muted">In progress</h2>
+        {hires && !active.length && <p className="border-t border-line py-5">No one right now. Add a new hire to start.</p>}
         <ul>{active.map((h) => <Row key={h.id} h={h} />)}</ul>
         {finished.length > 0 && <>
-          <h2 className="pt-9 pb-2 text-[15px] font-medium text-[#6b6763]">Finished</h2>
+          <h2 className="pt-9 pb-2 text-[15px] font-medium text-muted">Finished</h2>
           <ul>{finished.map((h) => <Row key={h.id} h={h} />)}</ul>
         </>}
       </main>
@@ -82,16 +82,16 @@ function Row({ h }: { h: Hire }) {
   const next = nextStep(h);
   const start = keyDates(h.info.start)?.day1;
   return (
-    <li className="border-t border-[#e4e2df]">
+    <li className="border-t border-line">
       <Link href={`/managers/${h.id}`} className="block py-4">
         <span className="flex items-baseline justify-between gap-4">
           <span className="text-[21px] leading-tight font-medium tracking-[-0.01em]">{h.info.name}</span>
-          <span className="shrink-0 text-[15px] text-[#6b6763]">{done} of {total}</span>
+          <span className="shrink-0 text-[15px] text-muted">{done} of {total}</span>
         </span>
-        <span className="mt-1 block text-[15px] text-[#6b6763]">
+        <span className="mt-1 block text-[15px] text-muted">
           {next ? `Next: ${next.title}` : "Everything is done"}{start && ` · Starts ${fmtDay(start)}`}
         </span>
-        <span className="mt-3 block h-1.5 bg-[#e4e2df]"><span className="block h-full bg-[#d4c304]" style={{ width: `${(done / total) * 100}%` }} /></span>
+        <span className="mt-3 block h-1.5 bg-line"><span className="block h-full bg-accent" style={{ width: `${(done / total) * 100}%` }} /></span>
       </Link>
     </li>
   );

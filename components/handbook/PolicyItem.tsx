@@ -13,10 +13,10 @@ export function PolicyItem({
   onToggle: () => void;
 }) {
   return (
-    <div className="border-t border-[#e4e2df]">
+    <div className="border-t border-line">
       <button type="button" aria-expanded={open} onClick={onToggle}
         className={`flex min-h-[52px] w-full items-baseline gap-4 py-3.5 text-left text-lg leading-snug ${open ? "font-medium" : ""}`}>
-        {section.num && <span className="w-9 shrink-0 text-[15px] font-normal text-[#6b6763] tabular-nums">{section.num}</span>}
+        {section.num && <span className="w-9 shrink-0 text-[15px] font-normal text-muted tabular-nums">{section.num}</span>}
         <span><Highlighted text={section.title} query={query} /></span>
       </button>
       {open && (

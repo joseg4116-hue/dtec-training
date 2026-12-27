@@ -118,7 +118,7 @@ export default function LessonPage() {
     }
   }
 
-  const tool = (on: boolean) => `px-3 py-3 ${on ? "bg-[#d4c304]" : "active:bg-[#f1f0ee]"}`;
+  const tool = (on: boolean) => `px-3 py-3 ${on ? "bg-accent" : "active:bg-tint"}`;
 
   return (
     <div className="crew-ui flex flex-col">
@@ -129,7 +129,7 @@ export default function LessonPage() {
         {module.slides.map((_, i) => (
           <button key={i} type="button" onClick={() => goTo(i, i > current ? "forward" : "back")}
             aria-label={`${es ? "Diapositiva" : "Slide"} ${i + 1}`} aria-current={i === current ? "step" : undefined} className="min-w-0 flex-1 py-2.5">
-            <span className={`block h-[5px] ${i <= current ? "bg-[#d4c304]" : "bg-[#e4e2df]"}`} />
+            <span className={`block h-[5px] ${i <= current ? "bg-accent" : "bg-line"}`} />
           </button>
         ))}
       </div>
@@ -137,7 +137,7 @@ export default function LessonPage() {
       {/* Slide: key forces remount so the CSS animation fires */}
       <div className="flex flex-1 items-center justify-center overflow-x-clip sm:px-6" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ touchAction: "pan-y" }}>
         <div key={current}
-          className={`lesson-slide relative overflow-hidden shadow-[0_0_0_1px_#e4e2df] ${direction === "forward" ? "slide-enter-forward" : "slide-enter-back"}`}>
+          className={`lesson-slide relative overflow-hidden shadow-[0_0_0_1px_var(--line)] ${direction === "forward" ? "slide-enter-forward" : "slide-enter-back"}`}>
           <SlideRenderer slide={slide} moduleNum={module.moduleNum} lang={module.lang} activeIndex={activeIndex} />
         </div>
       </div>
@@ -156,11 +156,11 @@ export default function LessonPage() {
           <button type="button" onClick={prev} disabled={current === 0} aria-label={es ? "Anterior" : "Back"}
             className={`${btnLine} disabled:opacity-30`}><Arrow back /></button>
           {current === total - 1 && module.info ? (
-            <Link href="/" className="flex items-center justify-between gap-4 bg-[#d4c304] px-5 py-[17px] text-lg font-medium">
+            <Link href="/" className="flex items-center justify-between gap-4 bg-accent px-5 py-[17px] text-lg font-medium">
               {es ? "Listo" : "Done"} <Arrow />
             </Link>
           ) : current === total - 1 ? (
-            <Link href={`/modules/${id}/quiz`} className="flex items-center justify-between gap-4 bg-[#d4c304] px-5 py-[17px] text-lg font-medium">
+            <Link href={`/modules/${id}/quiz`} className="flex items-center justify-between gap-4 bg-accent px-5 py-[17px] text-lg font-medium">
               {es ? "Tomar el examen" : "Take the quiz"} <Arrow />
             </Link>
           ) : (

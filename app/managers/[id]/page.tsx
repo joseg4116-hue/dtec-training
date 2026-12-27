@@ -14,7 +14,7 @@ export default function HirePage() {
 }
 
 type SetItem = (key: string, patch: ItemState) => void;
-const quiet = "text-[15px] text-[#6b6763]";
+const quiet = "text-[15px] text-muted";
 
 function HireView() {
   const { id } = useParams<{ id: string }>();
@@ -70,11 +70,11 @@ function HireView() {
 
   return (
     <>
-      <div className="bg-[#d4c304] print:hidden">
+      <div className="bg-accent print:hidden">
         <div className="mx-auto max-w-xl px-6 pt-7 pb-6">
           <h1 className="text-[40px] leading-none font-semibold tracking-[-0.025em] break-words">{hire.info.name}</h1>
           <p className="mt-2 font-medium">{done} of {total} done{hire.info.position && ` · ${hire.info.position}`}</p>
-          <div className="mt-4 h-2 bg-white/60"><div className="h-full bg-[#2d2926] transition-[width]" style={{ width: `${(done / total) * 100}%` }} /></div>
+          <div className="mt-4 h-2 bg-paper/60"><div className="h-full bg-ink transition-[width]" style={{ width: `${(done / total) * 100}%` }} /></div>
           {dates ? (
             <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-[15px]">
               {[["Starts", dates.day1], ["7 day check-in", dates.day7], ["30 day check-in", dates.day30], ["Benefits start", dates.coverage]].map(([k, d]) => (
@@ -83,21 +83,21 @@ function HireView() {
             </dl>
           ) : (
             <label className="mt-5 block font-medium">Start date
-              <input type="date" onChange={(e) => e.target.value && setInfo("start", e.target.value)} className="mt-1 block w-full rounded-none bg-white px-4 py-3 text-lg outline-none focus:ring-2 focus:ring-[#2d2926]" />
+              <input type="date" onChange={(e) => e.target.value && setInfo("start", e.target.value)} className="mt-1 block w-full rounded-none bg-paper px-4 py-3 text-lg outline-none focus:ring-2 focus:ring-ink" />
             </label>
           )}
         </div>
       </div>
 
-      <div className="sticky top-0 z-10 border-b border-[#e4e2df] bg-white print:hidden">
+      <div className="sticky top-0 z-10 border-b border-line bg-paper print:hidden">
         <div className="mx-auto flex max-w-xl px-6" role="tablist">
           {([["steps", "Step by step"], ["checklist", "Checklist"]] as const).map(([k, label]) => (
             <button key={k} role="tab" aria-selected={tab === k} type="button" onClick={() => setTab(k)}
-              className={`mr-7 border-b-[3px] py-3.5 text-lg font-medium ${tab === k ? "border-[#2d2926]" : "border-transparent text-[#6b6763]"}`}>{label}</button>
+              className={`mr-7 border-b-[3px] py-3.5 text-lg font-medium ${tab === k ? "border-ink" : "border-transparent text-muted"}`}>{label}</button>
           ))}
         </div>
       </div>
-      {error && <p role="alert" className="mx-auto max-w-xl px-6 pt-5 font-medium text-[#b23a2e] print:hidden">{error}</p>}
+      {error && <p role="alert" className="mx-auto max-w-xl px-6 pt-5 font-medium text-bad print:hidden">{error}</p>}
 
       <main className="mx-auto max-w-xl px-6 pb-16 print:max-w-none print:p-0">
         {tab === "steps" ? <Steps hire={hire} next={next} setItem={setItem} /> : <Checklist hire={hire} setItem={setItem} setInfo={setInfo} />}
@@ -110,11 +110,11 @@ function HireView() {
             <div className="mt-3">
               <p className="mb-2 font-medium">Delete {hire.info.name}’s checklist for everyone? You can’t undo this.</p>
               <div className="flex gap-2">
-                <button type="button" onClick={remove} className="flex-1 bg-[#b23a2e] px-4 py-3.5 font-medium text-white">Delete</button>
-                <button type="button" onClick={() => setConfirmDelete(false)} className="flex-1 px-4 py-3.5 font-medium shadow-[inset_0_0_0_1.5px_#2d2926]">Keep it</button>
+                <button type="button" onClick={remove} className="flex-1 bg-bad px-4 py-3.5 font-medium text-paper">Delete</button>
+                <button type="button" onClick={() => setConfirmDelete(false)} className="flex-1 px-4 py-3.5 font-medium shadow-[inset_0_0_0_1.5px_var(--ink)]">Keep it</button>
               </div>
             </div>
-          ) : <button type="button" onClick={() => setConfirmDelete(true)} className="py-3 text-left font-medium text-[#b23a2e]">Delete this checklist</button>)}
+          ) : <button type="button" onClick={() => setConfirmDelete(true)} className="py-3 text-left font-medium text-bad">Delete this checklist</button>)}
         </div>
       </main>
     </>
@@ -124,8 +124,8 @@ function HireView() {
 function Box({ on, onClick, label }: { on: boolean; onClick: () => void; label: string }) {
   return (
     <button type="button" role="checkbox" aria-checked={on} aria-label={label} onClick={onClick} className="grid h-11 w-11 shrink-0 place-items-center">
-      <span className={`grid h-7 w-7 place-items-center border-2 border-[#2d2926] print:h-4 print:w-4 print:border ${on ? "bg-[#2d2926] print:bg-white" : "bg-white"}`}>
-        {on && <svg viewBox="0 0 20 20" className="h-5 w-5 text-white print:h-3.5 print:w-3.5 print:text-black" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>}
+      <span className={`grid h-7 w-7 place-items-center border-2 border-ink print:h-4 print:w-4 print:border ${on ? "bg-ink print:bg-white" : "bg-paper"}`}>
+        {on && <svg viewBox="0 0 20 20" className="h-5 w-5 text-paper print:h-3.5 print:w-3.5 print:text-black" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>}
       </span>
     </button>
   );
@@ -145,16 +145,16 @@ function Steps({ hire, next, setItem }: { hire: Hire; next?: Step; setItem: SetI
       {!next && <p className="pt-9 text-[26px] leading-tight font-semibold">Everything is done.</p>}
       {PARTS.map((part) => (
         <section key={part}>
-          <h2 className="pt-9 pb-2 text-[15px] font-medium text-[#6b6763]">{part}</h2>
+          <h2 className="pt-9 pb-2 text-[15px] font-medium text-muted">{part}</h2>
           <ol>
             {STEPS.filter((s) => s.part === part).map((s) => {
               const left = openItems(hire, s).length, isOpen = current === s.id, n = STEPS.indexOf(s) + 1;
               const needed = s.items.filter((k) => isNeeded(hire, k)).length;
               return (
-                <li key={s.id} className={isOpen ? "border-t-2 border-[#2d2926]" : "border-t border-[#e4e2df]"}>
+                <li key={s.id} className={isOpen ? "border-t-2 border-ink" : "border-t border-line"}>
                   <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? "none" : s.id)}
-                    className={`flex min-h-[62px] w-full items-center gap-4 py-3 text-left ${!left && !isOpen ? "text-[#6b6763]" : ""}`}>
-                    <span className={`grid h-8 w-8 shrink-0 place-items-center text-[15px] font-semibold ${!left ? "bg-[#f1f0ee]" : next?.id === s.id ? "bg-[#d4c304]" : "shadow-[inset_0_0_0_1.5px_#2d2926]"}`}>{n}</span>
+                    className={`flex min-h-[62px] w-full items-center gap-4 py-3 text-left ${!left && !isOpen ? "text-muted" : ""}`}>
+                    <span className={`grid h-8 w-8 shrink-0 place-items-center text-[15px] font-semibold ${!left ? "bg-tint" : next?.id === s.id ? "bg-accent" : "shadow-[inset_0_0_0_1.5px_var(--ink)]"}`}>{n}</span>
                     <span className="flex-1 text-[21px] leading-tight font-medium tracking-[-0.01em]">{s.title}</span>
                     <span className={`shrink-0 ${quiet}`}>{!needed ? "Not needed" : !left ? "Done" : next?.id === s.id ? "Next" : `${left} left`}</span>
                   </button>
@@ -168,7 +168,7 @@ function Steps({ hire, next, setItem }: { hire: Hire; next?: Step; setItem: SetI
                           return (
                             <li key={k} className="flex items-center gap-1">
                               {need ? <Box on={on} label={label} onClick={() => setItem(k, { done: !on })} /> : <span className="h-11 w-11 shrink-0" />}
-                              <span className={`flex-1 py-2 leading-tight ${need ? "" : "text-[#6b6763] line-through"}`}>{label}
+                              <span className={`flex-1 py-2 leading-tight ${need ? "" : "text-muted line-through"}`}>{label}
                                 {need && on && who(hire.items[k]) && <span className={`block ${quiet}`}>{who(hire.items[k])}</span>}
                               </span>
                               {!on && <button type="button" onClick={() => setItem(k, { needed: !need })} aria-label={`${label}: ${need ? "not needed" : "needed"}`} className={`px-2 py-3 ${quiet}`}>{need ? "Not needed" : "Add back"}</button>}
@@ -177,12 +177,12 @@ function Steps({ hire, next, setItem }: { hire: Hire; next?: Step; setItem: SetI
                         })}
                       </ul>
                       {(s.docs || s.links) && (
-                        <div className="mt-4 bg-[#f7f6f4] px-4 py-3">
+                        <div className="mt-4 bg-tint px-4 py-3">
                           {s.docs?.map((d) => (
                             <a key={d} href={`/api/managers/docs/${d}`} target="_blank" className="block py-1.5 font-medium underline underline-offset-4">{DOCS.find((x) => x.id === d)!.name}</a>
                           ))}
                           {s.links?.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="block py-1.5 font-medium underline underline-offset-4">{l.name}</a>)}
-                          {s.docs && s.docs.length > 1 && <Link href={`/managers/print?docs=${s.docs.join(",")}`} className="mt-2 flex items-center justify-between border-t border-[#d9d6d2] pt-3 pb-1 font-semibold">Print these together <Arrow /></Link>}
+                          {s.docs && s.docs.length > 1 && <Link href={`/managers/print?docs=${s.docs.join(",")}`} className="mt-2 flex items-center justify-between border-t border-line pt-3 pb-1 font-semibold">Print these together <Arrow /></Link>}
                         </div>
                       )}
                     </div>
@@ -200,17 +200,17 @@ function Steps({ hire, next, setItem }: { hire: Hire; next?: Step; setItem: SetI
 function Field({ label, value, type, onSave }: { label: string; value: string; type: string; onSave: (v: string) => void }) {
   const [draft, setDraft] = useState<string | null>(null); // null: show what's saved
   return (
-    <label className="block border-t border-[#e4e2df] py-2 print:flex print:items-baseline print:gap-2 print:py-0.5">
+    <label className="block border-t border-line py-2 print:flex print:items-baseline print:gap-2 print:py-0.5">
       <span className={`${quiet} print:shrink-0 print:text-[12px]`}>{label}</span>
       <input type={type} value={draft ?? value} onChange={(e) => setDraft(e.target.value)} onBlur={() => { if (draft !== null) onSave(draft); setDraft(null); }}
-        className="block w-full rounded-none bg-transparent py-1 text-lg outline-none focus:bg-[#f7f6f4] print:py-0 print:text-sm" />
+        className="block w-full rounded-none bg-transparent py-1 text-lg outline-none focus:bg-tint print:py-0 print:text-sm" />
     </label>
   );
 }
 
 function Checklist({ hire, setItem, setInfo }: { hire: Hire; setItem: SetItem; setInfo: (k: InfoKey, v: string) => void }) {
   const [notes, setNotes] = useState<string | null>(null);
-  const head = "mt-9 bg-[#2d2926] px-4 py-2.5 text-lg font-semibold text-white print:mt-3 print:border print:border-black print:bg-white print:py-0.5 print:text-sm print:text-black";
+  const head = "mt-9 bg-ink px-4 py-2.5 text-lg font-semibold text-paper print:mt-3 print:border print:border-black print:bg-white print:py-0.5 print:text-sm print:text-black";
   return (
     <div className="print:text-[12px] print:leading-tight">
       <h2 className="hidden text-center text-xl font-semibold print:block">New Hire Checklist</h2>
@@ -227,10 +227,10 @@ function Checklist({ hire, setItem, setInfo }: { hire: Hire; setItem: SetItem; s
             {Object.entries(ITEMS).filter(([, i]) => i.section === sec).map(([k, i]) => {
               const need = isNeeded(hire, k), on = isDone(hire, k);
               return (
-                <li key={k} className="flex break-inside-avoid items-center gap-1 border-b border-[#e4e2df] print:border-0 [&_button]:print:h-5 [&_button]:print:w-6">
+                <li key={k} className="flex break-inside-avoid items-center gap-1 border-b border-line print:border-0 [&_button]:print:h-5 [&_button]:print:w-6">
                   <span className="grid w-14 place-items-center print:w-auto print:grid-flow-col print:gap-1"><Box on={need} label={`${i.label} needed`} onClick={() => setItem(k, { needed: !need })} /><span className="hidden print:inline">Needed</span></span>
                   <span className="grid w-14 place-items-center print:w-auto print:grid-flow-col print:gap-1"><Box on={on} label={`${i.label} done`} onClick={() => setItem(k, { done: !on })} /><span className="hidden print:inline">Done</span></span>
-                  <span className={`flex-1 py-2.5 pl-1 leading-tight print:py-0 ${need || on ? "" : "text-[#6b6763]"}`}>{i.label}{who(hire.items[k]) && <span className={`block ${quiet} print:hidden`}>{who(hire.items[k])}</span>}</span>
+                  <span className={`flex-1 py-2.5 pl-1 leading-tight print:py-0 ${need || on ? "" : "text-muted"}`}>{i.label}{who(hire.items[k]) && <span className={`block ${quiet} print:hidden`}>{who(hire.items[k])}</span>}</span>
                 </li>
               );
             })}
@@ -245,7 +245,7 @@ function Checklist({ hire, setItem, setInfo }: { hire: Hire; setItem: SetItem; s
       <h3 className={head}>Notes</h3>
       <textarea aria-label="Notes" rows={4} value={notes ?? hire.info.notes ?? ""} onChange={(e) => setNotes(e.target.value)}
         onBlur={() => { if (notes !== null) setInfo("notes", notes); setNotes(null); }}
-        className="mt-3 block w-full rounded-none p-3 text-lg shadow-[inset_0_0_0_1.5px_#e4e2df] outline-none focus:shadow-[inset_0_0_0_1.5px_#2d2926] print:mt-1 print:resize-none print:p-1 print:text-sm print:shadow-none" />
+        className="mt-3 block w-full rounded-none p-3 text-lg shadow-[inset_0_0_0_1.5px_var(--line)] outline-none focus:shadow-[inset_0_0_0_1.5px_var(--ink)] print:mt-1 print:resize-none print:p-1 print:text-sm print:shadow-none" />
     </div>
   );
 }

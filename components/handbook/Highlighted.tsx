@@ -12,7 +12,7 @@ export function Highlighted({ text, query }: { text: string; query: string }) {
     <>
       {parts.map((part, i) =>
         part.toLowerCase() === q.toLowerCase() ? (
-          <mark key={i} className="bg-[#d4c304] text-inherit">
+          <mark key={i} className="bg-accent">
             {part}
           </mark>
         ) : (
