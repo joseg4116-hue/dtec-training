@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
     if (process.env.VERCEL_ENV !== "preview") return crewApps;
     const live = "https://dtec-training.vercel.app";
     return {
-      beforeFiles: ["/api/results", "/api/leaderboard", "/api/managers/:path*"].map((source) => ({ source, destination: live + source })),
+      beforeFiles: [
+        // Activity log: only the managers' results page reads it from live. Visits to a preview are not recorded.
+        { source: "/api/events", has: [{ type: "header" as const, key: "x-admin-key" }], destination: live + "/api/events" },
+        ...["/api/results", "/api/leaderboard", "/api/managers/:path*"].map((source) => ({ source, destination: live + source })),
+      ],
       afterFiles: crewApps,
       fallback: [],
     };
