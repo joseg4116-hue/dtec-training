@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Arrow, CountUp } from "@/components/CrewUI";
+import { useEffect, useRef, useState } from "react";
+import { Arrow, btnDark, CountUp } from "@/components/CrewUI";
 import Gate, { useManager } from "@/components/managers/Gate";
 import { resultsKey } from "@/components/managers/session";
 import { Hire, nextStep, progress } from "@/data/onboarding";
@@ -25,12 +25,13 @@ function nextFriday() {
   return d;
 }
 
-/** Three areas, three looks: results in numbers on charcoal, new hires as a list of people, Safety Hub as a date on yellow. */
+/** Three areas with the same layout. The one scrolled to, or tapped, is in focus and the others step back. */
 function Home() {
   const { me, call } = useManager();
   const [week, setWeek] = useState<Week | null>(null);
   const [hires, setHires] = useState<Hire[] | null>(null);
   const [friday] = useState(nextFriday);
+  const { list, focus, bring } = useScrollFocus();
 
   useEffect(() => {
     fetch("/api/results", { headers: { "x-admin-key": resultsKey() } })
@@ -39,35 +40,29 @@ function Home() {
   }, [call]);
 
   const active = hires?.filter((h) => !h.finished_at) ?? [];
+  const panel = (i: number) => ({ on: focus === i, bring: () => bring(i) });
 
   return (
-    <main className="flex min-h-[calc(100vh-62px)] flex-col">
-      <Link href="/managers/results" className="hero bg-band block">
-        <div className="mx-auto max-w-xl px-6 pt-6 pb-8">
-          <p className="reveal text-muted">Hi, {me.split(" ")[0]}</p>
-          <h1 className="reveal mt-1 flex items-center justify-between gap-4 text-[34px] leading-none font-semibold tracking-[-0.025em]">Training results <Arrow /></h1>
-          <div className="mt-7 flex min-h-[104px] items-end gap-6">
-            {week && <>
-              <p className="reveal text-[104px] leading-[0.8] font-semibold tracking-[-0.05em] text-accent tabular-nums"><CountUp to={week.quizzes} /></p>
-              <p className="reveal pb-0.5 leading-snug">
-                {week.quizzes === 1 ? "quiz" : "quizzes"} this week<br />
-                <span className="text-muted">{week.passed} passed, {week.people} {week.people === 1 ? "person" : "people"}</span>
-              </p>
-            </>}
-          </div>
+    <main ref={list}>
+      <h1 className="sr-only">Managers</h1>
+      <Panel {...panel(0)} look="hero bg-band" title="Training results" above={`Hi, ${me.split(" ")[0]}`} href="/managers/results" action="See all results">
+        <div className="flex min-h-[104px] items-end gap-6">
+          {week && <>
+            <p className="text-[104px] leading-[0.8] font-semibold tracking-[-0.05em] text-accent tabular-nums"><CountUp to={week.quizzes} /></p>
+            <p className="pb-0.5 leading-snug">
+              {week.quizzes === 1 ? "quiz" : "quizzes"} this week<br />
+              <span className="text-muted">{week.passed} passed, {week.people} {week.people === 1 ? "person" : "people"}</span>
+            </p>
+          </>}
         </div>
-      </Link>
+      </Panel>
 
-      <section className="mx-auto w-full max-w-xl flex-1 px-6 pt-9 pb-10">
-        <h2 className="flex items-baseline justify-between gap-4 text-[26px] leading-none font-semibold tracking-[-0.02em]">
-          New hires
-          <Link href="/managers/hires?add" className="-my-3 py-3 text-base font-medium tracking-normal underline underline-offset-4">Add one</Link>
-        </h2>
-        <ul className="mt-5">
-          {active.slice(0, 4).map((h, i) => {
+      <Panel {...panel(1)} look="bg-paper" title="New hires" href="/managers/hires" action="Checklists and documents">
+        <ul>
+          {active.slice(0, 3).map((h) => {
             const { done, total } = progress(h);
             return (
-              <li key={h.id} className="rise" style={{ "--i": i } as React.CSSProperties}>
+              <li key={h.id}>
                 <Link href={`/managers/${h.id}`} className="press flex items-center gap-4 py-3">
                   <Ring part={done / total} name={h.info.name ?? ""} />
                   <span className="min-w-0 flex-1">
@@ -80,24 +75,68 @@ function Home() {
             );
           })}
         </ul>
-        {hires && !active.length && <p className="text-muted">No one is being onboarded right now.</p>}
-        <Link href="/managers/hires" className="press mt-3 inline-flex items-center gap-3 py-3 font-medium">Checklists and documents <Arrow /></Link>
-      </section>
+        {active.length > 3 && <p className="pt-2 text-[15px] text-muted">and {active.length - 3} more</p>}
+        {hires && !active.length && <p>No one is being onboarded right now. <Link href="/managers/hires?add" className="font-medium underline underline-offset-4">Add a new hire</Link></p>}
+      </Panel>
 
-      <Link href="/managers/safety" className="press bg-accent block">
-        <div className="mx-auto flex max-w-xl items-center gap-5 px-6 pt-6 pb-[calc(env(safe-area-inset-bottom,0px)+24px)]">
-          <p className="w-[84px] shrink-0 bg-band py-2.5 text-center leading-none">
-            <span className="block text-[15px] font-medium">{friday.toLocaleDateString("en-US", { month: "short" })}</span>
-            <span className="mt-1 block text-[44px] leading-none font-semibold tracking-[-0.03em]">{friday.getDate()}</span>
-          </p>
-          <p className="flex-1">
-            <span className="block text-[26px] leading-none font-semibold tracking-[-0.02em]">Safety Hub</span>
-            <span className="mt-1.5 block">Friday safety meetings</span>
-          </p>
-          <Arrow />
+      <Panel {...panel(2)} look="bg-accent" title="Safety Hub" href="/managers/safety" action="Open Safety Hub">
+        <div className="flex items-end gap-6">
+          <p className="text-[104px] leading-[0.8] font-semibold tracking-[-0.05em] tabular-nums">{friday.getDate()}</p>
+          <p className="pb-0.5 leading-snug">{friday.toLocaleDateString("en-US", { month: "long" })}<br />Next Friday on the calendar</p>
         </div>
-      </Link>
+      </Panel>
     </main>
+  );
+}
+
+/** Which panel is in focus. The focus line slides from the top of the screen to the bottom as the page scrolls,
+    so the first panel always has its turn at the top and the last one at the end. */
+function useScrollFocus() {
+  const list = useRef<HTMLElement>(null);
+  const [focus, setFocus] = useState(0);
+  const room = () => document.documentElement.scrollHeight - innerHeight;
+
+  useEffect(() => {
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const line = innerHeight * Math.min(1, Math.max(0, scrollY / Math.max(1, room())));
+      const panels = [...(list.current?.children ?? [])].filter((c) => c.tagName === "SECTION");
+      const at = panels.findIndex((c) => c.getBoundingClientRect().bottom > line);
+      setFocus(at < 0 ? panels.length - 1 : at);
+    };
+    const queue = () => { frame ||= requestAnimationFrame(read); };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    return () => { removeEventListener("scroll", queue); removeEventListener("resize", queue); cancelAnimationFrame(frame); };
+  }, []);
+
+  /** Scrolls to where the focus line crosses the middle of panel i. */
+  const bring = (i: number) => {
+    const box = list.current?.querySelectorAll(":scope > section")[i]?.getBoundingClientRect();
+    if (!box) return;
+    const middle = box.top + scrollY + box.height / 2, max = room();
+    scrollTo({ top: i === 0 ? 0 : (middle * max) / (max + innerHeight), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  return { list, focus, bring };
+}
+
+function Panel({ on, bring, look, title, above, href, action, children }: {
+  on: boolean; bring: () => void; look: string; title: string; above?: string; href: string; action: string; children: React.ReactNode;
+}) {
+  // Links and buttons work right away. A tap anywhere else, or tabbing in, brings the panel into focus.
+  const tap = (e: React.MouseEvent) => { if (!on && !(e.target as HTMLElement).closest("a, button")) bring(); };
+  return (
+    <section data-on={on} onClick={tap} onFocus={(e) => { if (!on && e.target.matches(":focus-visible")) bring(); }} className={`panel ${look}`}>
+      <div className="mx-auto flex min-h-[66vh] w-full max-w-xl flex-col px-6 py-8">
+        {above && <p className="text-muted">{above}</p>}
+        <h2 className="panel-title text-[44px] leading-none font-semibold tracking-[-0.03em]">{title}</h2>
+        <div className="panel-body flex flex-1 flex-col justify-between gap-8 pt-8">
+          <div>{children}</div>
+          <Link href={href} className={btnDark}>{action} <Arrow /></Link>
+        </div>
+      </div>
+    </section>
   );
 }
 

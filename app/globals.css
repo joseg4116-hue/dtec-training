@@ -235,3 +235,10 @@ body {
   60% { opacity: 0.8; }
   78%, 100% { stroke-dashoffset: -1; opacity: 0; }
 }
+
+/* Manager home: the panel in focus is full size and bright, the others step back */
+.panel-title { transform-origin: left center; transition: transform 0.45s var(--ease-out), opacity 0.45s; }
+.panel-body { transition: opacity 0.45s, transform 0.45s var(--ease-out); }
+.panel[data-on="false"] { cursor: pointer; }
+.panel[data-on="false"] .panel-title { transform: scale(0.72); opacity: 0.7; }
+.panel[data-on="false"] .panel-body { opacity: 0.28; transform: translateY(10px); }
