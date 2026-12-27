@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
   const email = req.nextUrl.searchParams.get("email");
 
   if (req.headers.has("x-admin-key") || req.nextUrl.searchParams.has("key")) {
-    if (!isAdmin(req)) {
+    if (!(await isAdmin(req))) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     const { rows, error } = await adminRows("results");

@@ -26,6 +26,12 @@ export default function Home() {
     try { setSections(JSON.parse(sessionStorage.getItem(OPEN_KEY) ?? "null")); } catch {}
   }, []);
 
+  const [leader, setLeader] = useState("");
+  useEffect(() => {
+    fetch("/api/leaderboard?period=month").then((r) => r.json()).then((j) => setLeader(j.rows?.[0]?.name ?? "")).catch(() => {});
+  }, []);
+  const month = new Date().toLocaleDateString(es ? "es-US" : "en-US", { month: "long" });
+
   const shown = sections ?? (ready && next ? [next.category] : []);
   function toggleSection(key: string) {
     const now = shown.includes(key) ? shown.filter((k) => k !== key) : [...shown, key];
@@ -68,6 +74,15 @@ export default function Home() {
       </div>
 
       <main className="mx-auto w-full max-w-xl flex-1 px-6 pt-4 pb-12">
+        <Link href="/leaderboard" className="press flex min-h-[92px] items-center justify-between gap-4 border-b border-line py-4">
+          <span>
+            <span className="block text-[26px] leading-none font-semibold tracking-[-0.02em]">{es ? "Tabla de líderes" : "Leaderboard"}</span>
+            <span className="mt-1.5 block text-[15px] text-muted">
+              {leader ? (es ? `${leader} va primero en ${month}` : `${leader} leads ${month}`) : es ? "Mira cómo va el equipo" : "See how the crew is doing"}
+            </span>
+          </span>
+          <Arrow />
+        </Link>
         {SECTIONS.map((s) => {
           const shows = shown.includes(s.key);
           return (

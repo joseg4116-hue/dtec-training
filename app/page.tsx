@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Arrow, btnDark, btnLine, LangButton, TopBar } from "@/components/CrewUI";
+import Terrain from "@/components/Terrain";
 import { APPS } from "@/lib/apps";
 import { listTrainings } from "@/lib/trainings";
 import { useCrew } from "@/lib/useCrew";
@@ -15,7 +16,8 @@ export default function Home() {
   return (
     <div className="crew-ui bg-band flex flex-col">
       <TopBar left={null} right={<LangButton lang={lang} setLang={setLang} />} />
-      <main className="hero bg-band flex flex-1 flex-col">
+      <main className="hero hero-live bg-band flex flex-1 flex-col">
+        <Terrain />
         <div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6">
           <section className="flex flex-1 flex-col justify-center py-10">
             <h1 className="reveal text-[64px] leading-none font-semibold tracking-[-0.035em] max-[359px]:text-[46px]">{es ? "Capacitación" : "Training"}</h1>

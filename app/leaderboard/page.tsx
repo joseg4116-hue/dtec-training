@@ -29,7 +29,7 @@ export default function LeaderboardPage() {
 
   return (
     <div className="crew-ui">
-      <TopBar left={<BackLink href="/progress">{es ? "Progreso" : "Progress"}</BackLink>} right={<LangButton lang={lang} setLang={setLang} />} />
+      <TopBar left={<BackLink>{es ? "Atrás" : "Back"}</BackLink>} right={<LangButton lang={lang} setLang={setLang} />} />
       <main className="mx-auto max-w-xl px-6 pb-16">
         <h1 className="reveal pt-9 text-[44px] leading-none font-semibold tracking-[-0.025em]">{es ? "Tabla de líderes" : "Leaderboard"}</h1>
         <p className="mt-3 text-muted">{es ? "Por capacitaciones aprobadas, luego por promedio." : "By trainings passed, then average score."}</p>

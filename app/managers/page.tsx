@@ -65,6 +65,13 @@ function Home() {
       </div>
       <main className="mx-auto max-w-xl px-6 pb-16">
         {error && <p role="alert" className="mt-6 font-medium text-bad">{error}</p>}
+        <Link href="/managers/results" className="press flex items-center justify-between gap-4 border-b border-line py-6">
+          <span>
+            <span className="block text-[26px] leading-none font-semibold tracking-[-0.02em]">Training results</span>
+            <span className="mt-1.5 block text-[15px] text-muted">Users, quiz scores and time in the app</span>
+          </span>
+          <Arrow />
+        </Link>
         <Link href="/managers/safety" className="press flex items-center justify-between gap-4 border-b border-line py-6">
           <span>
             <span className="block text-[26px] leading-none font-semibold tracking-[-0.02em]">Safety Hub</span>
